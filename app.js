@@ -34,10 +34,15 @@ const T = {
     yourBalance: 'Tu saldo GB Suma', pointsWord: 'puntos', pointsValueNote: '1,000 puntos = $1',
     balanceLine: (pts, val) => 'Tu saldo: ' + pts + ' puntos (' + val + ')',
     applyPoints: 'Aplicar mis puntos en esta compra', pointsDiscount: 'Descuento con puntos',
-    youEarn: 'Con esta compra sumas', autoShip: 'Auto-envío mensual',
-    autoShipNote: 'Recibe tu ritual cada mes, el mismo día de tu primera compra, y suma casi el doble de puntos. Puedes cancelarlo cuando quieras.',
+    pointsBelowNote: 'Tus puntos se activan como descuento al llegar a $50 en puntos: sigue sumando con cada compra y conviértelos en productos gratis.',
+    pointsBelowMin: 'Tus puntos se pueden aplicar como descuento al llegar a $50 en puntos.',
+    recognizedNote: (name) => '¡Hola de nuevo' + (name ? ', ' + name : '') + '! Te reconocimos: tus datos ya están listos. Solo completa lo que falte.',
+    youEarn: 'Con esta compra sumas', autoShip: 'Auto-envío mensual — ahorra más y suma más',
+    autoShipNote: 'Ahorra más y suma más con el autoenvío: tu ritual llega cada mes, el mismo día de tu primera compra, sin que tengas que pedirlo, y sumas más puntos en cada envío para convertirlos en productos gratis. Puedes cancelarlo cuando quieras.',
     youEarnAuto: 'Con auto-envío sumas',
-    referralFieldLabel: '¿Te compartieron un código de referido?', referralPlaceholder: 'Código de referido (opcional)',
+    autoshipSaveLine: (val) => 'Con autoenvío sumas ' + val + ' más en puntos en esta compra',
+    autoshipSaveOn: (val) => 'Autoenvío activado: en esta compra sumas ' + val + ' más en puntos',
+    autoshipActivate: 'Actívalo aquí',
     orderSummary: 'Resumen de tu orden',
     formError: 'Revisa tu nombre, tu correo y tu dirección.',
     invalidCode: 'Ese código GB Suma no coincide con tu correo. Revísalo en tu correo de bienvenida e inténtalo de nuevo.',
@@ -67,12 +72,13 @@ const T = {
     accountExplain: 'Consulta tu saldo con tu correo y tu código personal GB Suma (llegó en tu correo de bienvenida).',
     seeBalance: 'Ver mi saldo', accountBalance: 'Tu saldo de puntos', pointsValue: 'Valor en productos', spinsWord: 'Giros de ruleta',
     accountApplyNote: 'Aplica tus puntos como descuento en tu próxima compra, aquí mismo en la tienda.',
+    accountApplyProgress: 'Al llegar a $50 en puntos podrás aplicarlos como descuento en tu próxima compra, aquí mismo en la tienda.',
     accountAutoShip: 'Tu auto-envío mensual',
     accountManageNote: 'Tu auto-envío y el detalle completo de tu cuenta viven en tu página GB Suma:',
     goSuma: 'Ir a GB Suma',
     referralTitle: 'Comparte y suma',
-    referralExplain: 'Comparte tu link con tus seres queridos. Cuando compren en la tienda con tu link, tú sumas recompensas en tu cuenta GB Suma.',
-    referralLinkLabel: 'Tu link personal', copyCode: 'Copiar', copiedCode: '¡Copiado!',
+    referralExplain: 'Comparte tu link o tu código con tus seres queridos. Cuando compren en la tienda contigo, tú sumas recompensas en tu cuenta GB Suma.',
+    referralLinkLabel: 'Tu link personal', referralCodeLabel: 'Tu código personal', copyCode: 'Copiar', copiedCode: '¡Copiado!',
     pushTitle: 'Avisos en tu teléfono',
     pushExplain: 'Activa las notificaciones para saber cuándo tu pedido va en camino y seguir tus puntos GB Suma.',
     pushIosNote: 'En iPhone: primero instala la tienda en tu pantalla de inicio (Compartir → Agregar a pantalla de inicio) y ábrela desde ahí para poder activar los avisos.',
@@ -103,10 +109,15 @@ const T = {
     yourBalance: 'Your GB Suma balance', pointsWord: 'points', pointsValueNote: '1,000 points = $1',
     balanceLine: (pts, val) => 'Your balance: ' + pts + ' points (' + val + ')',
     applyPoints: 'Apply my points to this order', pointsDiscount: 'Points discount',
-    youEarn: 'With this order you earn', autoShip: 'Monthly auto-ship',
-    autoShipNote: 'Receive your ritual every month, on the same day as your first purchase, and earn almost double the points. You can cancel whenever you want.',
+    pointsBelowNote: 'Your points unlock as a discount once you reach $50 in points: keep earning with every order and turn them into free products.',
+    pointsBelowMin: 'Your points can be applied as a discount once you reach $50 in points.',
+    recognizedNote: (name) => 'Welcome back' + (name ? ', ' + name : '') + '! We recognized you: your details are already filled in. Just complete anything that is missing.',
+    youEarn: 'With this order you earn', autoShip: 'Monthly auto-ship — save more and earn more',
+    autoShipNote: 'Save more and earn more with auto-ship: your ritual arrives every month, on the same day as your first purchase, without reordering, and you earn more points on every shipment to turn into free products. You can cancel whenever you want.',
     youEarnAuto: 'With auto-ship you earn',
-    referralFieldLabel: 'Did someone share a referral code with you?', referralPlaceholder: 'Referral code (optional)',
+    autoshipSaveLine: (val) => 'With auto-ship you earn ' + val + ' more in points on this order',
+    autoshipSaveOn: (val) => 'Auto-ship is on: on this order you earn ' + val + ' more in points',
+    autoshipActivate: 'Turn it on here',
     orderSummary: 'Your order summary',
     formError: 'Please check your name, email and address.',
     invalidCode: 'That GB Suma code does not match your email. Check your welcome email and try again.',
@@ -136,12 +147,13 @@ const T = {
     accountExplain: 'Check your balance with your email and your personal GB Suma code (it arrived in your welcome email).',
     seeBalance: 'See my balance', accountBalance: 'Your points balance', pointsValue: 'Value in products', spinsWord: 'Wheel spins',
     accountApplyNote: 'Apply your points as a discount on your next order, right here in the store.',
+    accountApplyProgress: 'Once you reach $50 in points you can apply them as a discount on your next order, right here in the store.',
     accountAutoShip: 'Your monthly auto-ship',
     accountManageNote: 'Your auto-ship and the full detail of your account live on your GB Suma page:',
     goSuma: 'Go to GB Suma',
     referralTitle: 'Share and earn',
-    referralExplain: 'Share your link with your loved ones. When they buy in the store with your link, you earn rewards in your GB Suma account.',
-    referralLinkLabel: 'Your personal link', copyCode: 'Copy', copiedCode: 'Copied!',
+    referralExplain: 'Share your link or your code with your loved ones. When they buy in the store through you, you earn rewards in your GB Suma account.',
+    referralLinkLabel: 'Your personal link', referralCodeLabel: 'Your personal code', copyCode: 'Copy', copiedCode: 'Copied!',
     pushTitle: 'Notifications on your phone',
     pushExplain: 'Turn on notifications to know when your order is on its way and to follow your GB Suma points.',
     pushIosNote: 'On iPhone: first install the store on your home screen (Share → Add to Home Screen) and open it from there to turn on notifications.',
@@ -163,14 +175,92 @@ const state = {
   clientSecret: null,
   intentTotals: null,
   member: JSON.parse(sessionStorage.getItem('gbn_member') || 'null'),
+  lastBalance: null,
   capturedFingerprint: null,
   deferredInstall: null,
 };
+// Coach's rule (2026-12-24): points may be APPLIED to a purchase only
+// once the balance reaches $50 in points (1,000 pts = $1). Below that,
+// the apply control stays hidden; the balance and the road to $50 show.
+// Mirrors the engine's REDEEM_MIN_POINTS — the server enforces it too.
+const REDEEM_MIN_POINTS = 50000;
 const t = () => T[state.lang];
 if (new URLSearchParams(location.search).get('ref')) {
   localStorage.setItem('gbn_ref', new URLSearchParams(location.search).get('ref').toLowerCase());
 }
 const refCode = () => localStorage.getItem('gbn_ref') || '';
+
+// ---------------- recognition (Rule 1) ----------------
+// A returning customer is RECOGNIZED, never re-asked: after a purchase
+// the profile lives on their own device (localStorage), and the server
+// can re-issue it on any device once they prove who they are with
+// their personal GB Suma code (POST /api/customer-lookup). Prefill
+// fills only EMPTY fields — checkout then asks only for what is missing.
+function saveProfile(profile) {
+  try { localStorage.setItem('gbn_profile', JSON.stringify(profile)); } catch { /* private mode */ }
+}
+function loadProfile() {
+  try { return JSON.parse(localStorage.getItem('gbn_profile') || 'null'); } catch { return null; }
+}
+function fillCheckoutForm(profile) {
+  if (!profile) return 0;
+  const a = profile.address || {};
+  const pairs = [
+    ['f-name', profile.name || a.name], ['f-email', profile.email],
+    ['f-line1', a.line1], ['f-city', a.city], ['f-state', a.state],
+    ['f-zip', a.postalCode], ['f-phone', a.phone],
+  ];
+  let filled = 0;
+  for (const [id, v] of pairs) {
+    const el = $(id);
+    if (el && v && !el.value.trim()) { el.value = v; filled++; }
+  }
+  return filled;
+}
+function markRecognized(name) {
+  const box = $('recognized-note');
+  box.textContent = t().recognizedNote(name ? String(name).split(/\s+/)[0] : '');
+  box.classList.remove('hidden');
+}
+async function applyKnownProfile() {
+  const local = loadProfile();
+  if (local && fillCheckoutForm(local) > 0) markRecognized(local.name);
+  // A verified member session refreshes everything from the server:
+  // points state (Rule 2) and, with their code, the stored profile.
+  if (state.member && state.member.email && state.member.code && state.config) {
+    try {
+      const bal = await checkBalance(state.member.email, state.member.code);
+      if (bal.codeVerified) {
+        renderPointsState(bal);
+        await lookupAndPrefill(state.member.email, state.member.code);
+      }
+    } catch { /* checkout still works; the pay step re-validates */ }
+  }
+}
+async function lookupAndPrefill(email, code) {
+  try {
+    const res = await fetch('/api/customer-lookup', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, accessCode: code }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (data.ok && data.profile) {
+      saveProfile({ ...data.profile, email });
+      if (fillCheckoutForm(data.profile) > 0) markRecognized(data.profile.name);
+    }
+    return data;
+  } catch { return null; }
+}
+
+// ---------------- points state (Rule 2) ----------------
+function renderPointsState(bal) {
+  state.lastBalance = bal;
+  $('points-status').textContent = t().balanceLine(fmtPts(bal.pointsBalance), money(Math.round((bal.pointsBalance * 100) / 1000)));
+  const eligible = bal.pointsBalance >= REDEEM_MIN_POINTS;
+  $('apply-points-row').classList.toggle('hidden', !eligible);
+  $('points-progress').classList.toggle('hidden', eligible);
+  if (!eligible) $('f-apply-points').checked = false;
+}
 
 function shippingFor(items) {
   const units = items.reduce((s, i) => s + i.qty, 0);
@@ -206,7 +296,8 @@ function applyLang() {
   $('tech-points').innerHTML = t().techPoints.map((p) => '<li>' + p + '</li>').join('');
   renderProducts();
   renderCart();
-  if (!$('view-checkout').classList.contains('hidden')) renderSummary();
+  if (state.lastBalance) renderPointsState(state.lastBalance);
+  if (!$('view-checkout').classList.contains('hidden')) { renderSummary(); refreshEarnPreview(); }
 }
 
 // ---------------- products + carousels ----------------
@@ -306,7 +397,7 @@ function setQty(sku, qty) {
   const line = state.cart.find((l) => l.sku === sku);
   if (line) line.qty = Math.min(99, qty);
   saveCart(); renderCart();
-  if (!$('view-checkout').classList.contains('hidden')) { resetIntent(); renderSummary(); }
+  if (!$('view-checkout').classList.contains('hidden')) { resetIntent(); renderSummary(); refreshEarnPreview(); }
 }
 function renderCart() {
   const { items, subtotal, shipping, total } = cartTotals();
@@ -338,7 +429,7 @@ function showView(name) {
     $('view-' + v).classList.toggle('hidden', v !== name);
   }
   window.scrollTo({ top: 0 });
-  if (name === 'checkout') { resetIntent(); renderSummary(); refreshEarnPreview(); maybeCaptureCart(); }
+  if (name === 'checkout') { resetIntent(); renderSummary(); refreshEarnPreview(); maybeCaptureCart(); applyKnownProfile(); }
 }
 
 // ---------------- motor helpers ----------------
@@ -364,7 +455,10 @@ async function checkBalance(email, code) {
   return motorGet('/api/balance?email=' + encodeURIComponent(email) + (code ? '&code=' + encodeURIComponent(code) : ''));
 }
 function beacon(email) {
-  const code = ($('f-ref').value || '').trim().toLowerCase() || refCode();
+  // Referral attribution is AUTOMATIC (Rule 4): it comes from the
+  // referrer's own page (?ref=<code> on landing), never from a field
+  // the customer has to fill in at checkout.
+  const code = refCode();
   if (!email || !code) return;
   motorPost('/api/attribute', { email, code }).catch(() => {});
 }
@@ -432,7 +526,22 @@ async function refreshEarnPreview() {
     const pts = autoship ? offer.autoship.points : offer.normal.points;
     $('earn-line').textContent = (autoship ? t().youEarnAuto : t().youEarn) + ': ' + fmtPts(pts) + ' ' + t().pointsWord;
     $('earn-preview').textContent = $('earn-line').textContent;
+    renderAutoshipSave(offer);
   } catch { /* preview is decorative; the engine settles the real numbers */ }
+}
+// Rule 5 (Coach, 2026-12-24): the order summary must SHOW, in money,
+// what auto-ship adds — if they don't SEE it, they won't subscribe.
+// HONEST NUMBER: there is NO price discount for auto-ship in the
+// system; the real benefit is the extra points (150 pts/$ vs 80 pts/$
+// in the engine), valued at the program rate 1,000 pts = $1. The line
+// says exactly that — extra POINTS, in dollars — never a fake saving.
+function renderAutoshipSave(offer) {
+  const extraPts = Math.max(0, (offer.autoship.points || 0) - (offer.normal.points || 0));
+  const val = money(Math.round((extraPts * 100) / 1000));
+  const on = $('f-autoship').checked;
+  $('autoship-save-text').textContent = on ? t().autoshipSaveOn(val) : t().autoshipSaveLine(val);
+  $('autoship-activate').classList.toggle('hidden', on);
+  $('autoship-save-line').classList.toggle('hidden', extraPts <= 0);
 }
 function showCheckoutError(msg) {
   const box = $('checkout-error');
@@ -468,15 +577,19 @@ async function createIntentAndMount() {
         items: state.cart.map((l) => ({ sku: l.sku, quantity: l.qty })),
         lang: state.lang, applyPoints, accessCode: applyPoints ? accessCode : undefined,
         autoship: $('f-autoship').checked,
-        refCode: ($('f-ref').value || '').trim().toLowerCase() || refCode() || undefined,
+        refCode: refCode() || undefined,
       }),
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.ok) {
       const reason = data.reason || '';
-      showCheckoutError(reason === 'invalid_code' ? t().invalidCode : reason === 'no_points_available' ? t().noPoints : reason === 'motor_unavailable' ? t().motorDown : t().payError);
+      showCheckoutError(reason === 'invalid_code' ? t().invalidCode : reason === 'no_points_available' ? t().noPoints : reason === 'points_below_minimum' ? t().pointsBelowMin : reason === 'motor_unavailable' ? t().motorDown : t().payError);
       return;
     }
+    // Remember this customer on their own device (Rule 1): next time
+    // the store recognizes them and prefills — it asks only for what
+    // is missing.
+    saveProfile({ name, email, address });
     state.clientSecret = data.clientSecret;
     state.intentTotals = data.totals;
     state.pendingOrder = { orderId: data.orderId, email, autoship: $('f-autoship').checked };
@@ -552,9 +665,18 @@ async function submitAccount(e) {
     $('acc-points').textContent = fmtPts(bal.pointsBalance);
     $('acc-value').textContent = money(Math.round((bal.pointsBalance * 100) / 1000));
     $('acc-spins').textContent = fmtPts(bal.spins);
+    // Rule 2 in Mi cuenta too: applying points unlocks at $50 in points.
+    $('acc-apply-note').textContent = bal.pointsBalance >= REDEEM_MIN_POINTS ? t().accountApplyNote : t().accountApplyProgress;
     if (bal.referralLink) {
       $('acc-ref-link').textContent = bal.referralLink;
       $('acc-ref-link').href = bal.referralLink;
+      // Rule 4: the member's SIMPLE personal code, right next to the link.
+      if (bal.referralCode) {
+        $('acc-ref-code').textContent = bal.referralCode;
+        $('acc-ref-code-row').classList.remove('hidden');
+      } else {
+        $('acc-ref-code-row').classList.add('hidden');
+      }
       $('acc-referral').classList.remove('hidden');
     } else {
       $('acc-referral').classList.add('hidden');
@@ -637,7 +759,15 @@ document.addEventListener('DOMContentLoaded', async () => {
   $('acc-copy').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText($('acc-ref-link').textContent); $('acc-copied').classList.remove('hidden'); } catch { /* clipboard unavailable */ }
   });
+  $('acc-copy-code').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('acc-ref-code').textContent); $('acc-copied-code').classList.remove('hidden'); } catch { /* clipboard unavailable */ }
+  });
   $('f-autoship').addEventListener('change', () => { resetIntent(); refreshEarnPreview(); });
+  $('autoship-activate').addEventListener('click', () => {
+    const box = $('f-autoship');
+    if (!box.checked) { box.checked = true; box.dispatchEvent(new Event('change')); }
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
   $('f-apply-points').addEventListener('change', resetIntent);
   $('f-code').addEventListener('blur', async () => {
     const email = $('f-email').value.trim().toLowerCase();
@@ -646,9 +776,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     try {
       const bal = await checkBalance(email, code);
       if (bal.codeVerified) {
-        $('points-status').textContent = t().balanceLine(fmtPts(bal.pointsBalance), money(Math.round((bal.pointsBalance * 100) / 1000)));
+        renderPointsState(bal);
         state.member = { email, code };
         sessionStorage.setItem('gbn_member', JSON.stringify(state.member));
+        // Recognized (Rule 1): with their identity proven, the store
+        // brings back their data and prefills whatever is missing.
+        await lookupAndPrefill(email, code);
       }
     } catch { /* the pay step re-validates and reports honestly */ }
   });
@@ -659,9 +792,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!state.clientSecret) await createIntentAndMount();
     else await confirmPay();
   });
-  // Prefill from a verified member session / referral landing.
+  // Prefill from a verified member session. (Referral attribution is
+  // automatic from the landing — there is no referral field anymore.)
   if (state.member) { $('f-email').value = state.member.email; $('f-code').value = state.member.code; $('a-email').value = state.member.email; $('a-code').value = state.member.code; }
-  if (refCode()) $('f-ref').value = refCode();
 
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
