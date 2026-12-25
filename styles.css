@@ -101,6 +101,18 @@ nav.main a:hover { color: var(--text); }
 .gbsuma-band h2 { margin: 0 0 8px; font-size: 28px; }
 .gbsuma-band p { color: var(--dim); margin: 0; max-width: 720px; }
 
+/* nano technology band — the differentiator, right under the hero */
+.nano-band { border: 1px solid var(--accent); background: linear-gradient(165deg, #171106, var(--surface-2)); border-radius: var(--radius); padding: 30px 28px; margin: 6px 0 34px; }
+.nano-band .nano-kicker { margin: 0 0 6px; text-align: center; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--accent-soft); }
+.nano-band h2 { margin: 0 0 10px; text-align: center; font-size: 32px; color: #d4af37; }
+.nano-band .nano-intro { color: var(--text); text-align: center; margin: 0 auto 24px; max-width: 780px; }
+.nano-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.nano-point { background: rgba(0, 0, 0, 0.35); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+.nano-point h3 { margin: 0 0 6px; font-size: 19px; color: #d4af37; }
+.nano-point p { margin: 0; color: var(--dim); font-size: 15px; }
+.nano-band .nano-warning { margin: 22px 0 0; padding: 14px 18px; border-left: 3px solid #d4af37; background: rgba(212, 175, 55, 0.07); color: var(--text); font-size: 15px; }
+@media (max-width: 640px) { .nano-band { padding: 24px 18px; } .nano-band h2 { font-size: 26px; } }
+
 /* sections */
 section.block { padding: 34px 0; }
 section.block h2.title { font-size: 34px; margin: 0 0 6px; text-align: center; }
