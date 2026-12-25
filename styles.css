@@ -61,6 +61,9 @@ nav.main a:hover { color: var(--text); }
 .lang-toggle button { display: inline-flex; align-items: center; gap: 6px; background: transparent; border: 0; color: var(--dim); padding: 4px 12px; font-size: 13px; min-height: 2rem; }
 .lang-toggle button .flag { font-size: 16px; line-height: 1; }
 .lang-toggle button.active { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.ref-code { color: var(--accent-soft); font-size: 22px; letter-spacing: 0.14em; }
+.save-line { margin-top: 14px; border: 1px solid var(--accent); border-radius: var(--radius); padding: 10px 12px; color: var(--accent-soft); font-size: 15px; }
+.save-line .link-btn { color: var(--accent-soft); font-weight: 700; text-decoration: underline; margin-left: 6px; }
 .cart-btn { position: relative; display: inline-flex; align-items: center; gap: 8px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); border-radius: 999px; padding: 6px 16px; flex-shrink: 0; }
 .cart-btn .cart-icon { width: 19px; height: 19px; color: var(--accent-soft); flex-shrink: 0; }
 .cart-count {
