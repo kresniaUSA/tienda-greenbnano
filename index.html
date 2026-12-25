@@ -107,6 +107,7 @@
       <p class="subtitle" id="checkout-empty" data-t="emptyCheckout">Tu carrito está vacío. Vuelve a la tienda y elige tu ritual.</p>
       <div id="checkout-main">
         <div class="error-box hidden" id="checkout-error"></div>
+        <div class="ok-box hidden" id="recognized-note" style="margin-bottom:16px"></div>
         <div class="checkout-grid">
           <form id="checkout-form" novalidate>
             <h3 data-t="yourData">Tus datos</h3>
@@ -125,15 +126,16 @@
             <h3 data-t="gbsumaTitle">GB Suma — en esta compra</h3>
             <p class="note" data-t="gbsumaExplain">Mientras cuidas tu salud, compartes, acumulas recompensas que se traducen en productos gratis — para que sigas cuidando siempre tu salud y la de tus seres queridos.</p>
             <div class="field"><label for="f-code" data-t="accessCodeLabel">Tu código personal GB Suma (está en tu correo de bienvenida)</label><input type="text" id="f-code" placeholder="XXXX-XXXX" autocomplete="off"></div>
-            <div class="check-row">
+            <p class="note" id="points-status" data-t="pointsValueNote">1,000 puntos = $1</p>
+            <p class="note hidden" id="points-progress" data-t="pointsBelowNote">Tus puntos se activan como descuento al llegar a $50 en puntos: sigue sumando con cada compra y conviértelos en productos gratis.</p>
+            <div class="check-row hidden" id="apply-points-row">
               <input type="checkbox" id="f-apply-points">
-              <div class="grow"><strong data-t="applyPoints">Aplicar mis puntos en esta compra</strong><p id="points-status" data-t="pointsValueNote">1,000 puntos = $1</p></div>
+              <div class="grow"><strong data-t="applyPoints">Aplicar mis puntos en esta compra</strong></div>
             </div>
             <div class="check-row">
               <input type="checkbox" id="f-autoship">
-              <div class="grow"><strong data-t="autoShip">Auto-envío mensual</strong><p data-t="autoShipNote">Recibe tu ritual cada mes, el mismo día de tu primera compra, y suma casi el doble de puntos. Puedes cancelarlo cuando quieras.</p><p id="earn-preview"></p></div>
+              <div class="grow"><strong data-t="autoShip">Auto-envío mensual — ahorra más y suma más</strong><p data-t="autoShipNote">Ahorra más y suma más con el autoenvío: tu ritual llega cada mes, el mismo día de tu primera compra, sin que tengas que pedirlo, y sumas más puntos en cada envío para convertirlos en productos gratis. Puedes cancelarlo cuando quieras.</p><p id="earn-preview"></p></div>
             </div>
-            <div class="field"><label for="f-ref" data-t="referralFieldLabel">¿Te compartieron un código de referido?</label><input type="text" id="f-ref" data-t-ph="referralPlaceholder" placeholder="Código de referido (opcional)"></div>
 
             <h3 data-t="payTitle">Pago</h3>
             <div class="ok-box hidden" id="pay-launch-note"></div>
@@ -153,6 +155,7 @@
               </div>
               <p class="note" data-t="shippingNote">Envío según tu pedido: 1 producto $9 · 2 productos $11 · 3 o más $15.</p>
               <p class="note" id="earn-line"></p>
+              <div class="save-line hidden" id="autoship-save-line"><span id="autoship-save-text"></span><button class="link-btn" type="button" id="autoship-activate" data-t="autoshipActivate">Actívalo aquí</button></div>
             </div>
           </aside>
         </div>
@@ -202,13 +205,14 @@
         <p class="note" data-t="accountBalance">Tu saldo de puntos</p>
         <p class="balance-big"><span id="acc-points">—</span> <span data-t="pointsWord" style="font-size:20px">puntos</span></p>
         <p class="note"><span data-t="pointsValue">Valor en productos</span>: <strong id="acc-value">—</strong> · <span data-t="spinsWord">Giros de ruleta</span>: <strong id="acc-spins">—</strong></p>
-        <p class="note" data-t="accountApplyNote">Aplica tus puntos como descuento en tu próxima compra, aquí mismo en la tienda.</p>
+        <p class="note" id="acc-apply-note" data-t="accountApplyNote">Aplica tus puntos como descuento en tu próxima compra, aquí mismo en la tienda.</p>
         <div class="hidden" id="acc-referral">
           <h3 data-t="referralTitle">Comparte y suma</h3>
-          <p class="note" data-t="referralExplain">Comparte tu link con tus seres queridos. Cuando compren en la tienda con tu link, tú sumas recompensas en tu cuenta GB Suma.</p>
+          <p class="note" data-t="referralExplain">Comparte tu link o tu código con tus seres queridos. Cuando compren en la tienda contigo, tú sumas recompensas en tu cuenta GB Suma.</p>
           <p><strong data-t="referralLinkLabel">Tu link personal</strong>: <a id="acc-ref-link" href="#" target="_blank" rel="noopener"></a></p>
           <button class="btn ghost" id="acc-copy" type="button" data-t="copyCode">Copiar</button>
           <span class="note hidden" id="acc-copied" data-t="copiedCode">¡Copiado!</span>
+          <p id="acc-ref-code-row" class="hidden" style="margin-top:12px"><strong data-t="referralCodeLabel">Tu código personal</strong>: <strong class="ref-code" id="acc-ref-code"></strong> <button class="btn ghost" id="acc-copy-code" type="button" data-t="copyCode">Copiar</button> <span class="note hidden" id="acc-copied-code" data-t="copiedCode">¡Copiado!</span></p>
         </div>
         <div id="acc-autoship">
           <h3 data-t="accountAutoShip">Tu auto-envío mensual</h3>
