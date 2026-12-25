@@ -40,6 +40,7 @@ const T = {
     youEarn: 'Con esta compra sumas', autoShip: 'Auto-envío mensual — ahorra más y suma más',
     autoShipNote: 'Ahorra más y suma más con el autoenvío: tu ritual llega cada mes, el mismo día de tu primera compra, sin que tengas que pedirlo, y sumas más puntos en cada envío para convertirlos en productos gratis. Puedes cancelarlo cuando quieras.',
     youEarnAuto: 'Con auto-envío sumas',
+    autoshipPunch: 'En autoenvío, todo se acelera: sumas casi el doble de puntos en cada compra — doble suma, doble ahorro.',
     autoshipSaveLine: (val) => 'Con autoenvío sumas ' + val + ' más en puntos en esta compra',
     autoshipSaveOn: (val) => 'Autoenvío activado: en esta compra sumas ' + val + ' más en puntos',
     autoshipActivate: 'Actívalo aquí',
@@ -115,6 +116,7 @@ const T = {
     youEarn: 'With this order you earn', autoShip: 'Monthly auto-ship — save more and earn more',
     autoShipNote: 'Save more and earn more with auto-ship: your ritual arrives every month, on the same day as your first purchase, without reordering, and you earn more points on every shipment to turn into free products. You can cancel whenever you want.',
     youEarnAuto: 'With auto-ship you earn',
+    autoshipPunch: 'With auto-ship, everything speeds up: you earn almost double the points on every order — double the earning, double the saving.',
     autoshipSaveLine: (val) => 'With auto-ship you earn ' + val + ' more in points on this order',
     autoshipSaveOn: (val) => 'Auto-ship is on: on this order you earn ' + val + ' more in points',
     autoshipActivate: 'Turn it on here',
@@ -541,6 +543,12 @@ function renderAutoshipSave(offer) {
   const on = $('f-autoship').checked;
   $('autoship-save-text').textContent = on ? t().autoshipSaveOn(val) : t().autoshipSaveLine(val);
   $('autoship-activate').classList.toggle('hidden', on);
+  // Coach (2026-12-24): at the ordering moment the customer must SEE
+  // the TOTAL points this order earns WITH auto-ship (the youEarnAuto
+  // figure), not just the extra. While auto-ship is off, the block
+  // shows it; once on, the earn-line above already shows that total.
+  $('autoship-total-line').textContent = t().youEarnAuto + ': ' + fmtPts(offer.autoship.points || 0) + ' ' + t().pointsWord;
+  $('autoship-total-line').classList.toggle('hidden', on);
   $('autoship-save-line').classList.toggle('hidden', extraPts <= 0);
 }
 function showCheckoutError(msg) {
