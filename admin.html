@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreenBnano — Panel de la tienda</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="styles.css">
+<style>
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { border-bottom: 1px solid var(--border); padding: 8px; text-align: left; vertical-align: top; }
+  th { color: var(--accent-soft); }
+  .wrap-wide { max-width: 1200px; margin: 0 auto; padding: 20px; }
+  input[type="text"] { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; color: var(--text); padding: 8px 10px; }
+</style>
+</head>
+<body>
+<div class="wrap-wide">
+  <h1 class="font-display">Panel de la tienda GreenBnano</h1>
+  <div id="gate">
+    <p class="note">Sección solo para el dueño. Escribe tu llave de administración:</p>
+    <input type="text" id="admin-key" style="min-width:320px" autocomplete="off">
+    <button class="btn" id="enter" type="button">Entrar</button>
+    <p class="error-box hidden" id="gate-error"></p>
+  </div>
+  <div id="panel" class="hidden">
+    <p><button class="btn ghost" id="refresh" type="button">Actualizar órdenes</button></p>
+    <div id="orders"></div>
+    <h3 class="font-display">Notificación de prueba (push)</h3>
+    <p class="note">Envía una notificación push de prueba a las suscripciones de un correo.</p>
+    <input type="text" id="push-email" placeholder="correo@ejemplo.com" style="min-width:320px">
+    <button class="btn ghost" id="push-send" type="button">Enviar prueba</button>
+    <span class="note" id="push-result"></span>
+  </div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+let KEY = sessionStorage.getItem('gbn_store_admin') || '';
+const headers = () => ({ 'Content-Type': 'application/json', 'x-store-admin-key': KEY });
+const money = (c) => '$' + (c / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+async function loadOrders() {
+  const res = await fetch('/api/admin/orders', { headers: headers() });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) { $('gate-error').textContent = 'Llave incorrecta.'; $('gate-error').classList.remove('hidden'); return false; }
+  $('gate').classList.add('hidden');
+  $('panel').classList.remove('hidden');
+  const rows = (data.orders || []).map((o) =>
+    '<tr><td>' + o.id + '<br><span class="note">' + new Date(o.createdAt).toLocaleString() + '</span></td>' +
+    '<td>' + o.email + '<br><span class="note">' + (o.name || '') + '</span></td>' +
+    '<td>' + o.items.map((i) => i.nameEs + ' ×' + i.quantity).join('<br>') + '</td>' +
+    '<td>' + money(o.totalCents) + '<br><span class="note">puntos: ' + (o.pointsEarned != null ? o.pointsEarned : '—') + (o.autoship ? ' · auto-envío' : '') + '</span></td>' +
+    '<td>' + o.status + (o.trackingNumber ? '<br><span class="note">' + o.trackingNumber + '</span>' : '') + '</td>' +
+    '<td>' + (o.status === 'paid'
+      ? '<input type="text" id="trk-' + o.id + '" placeholder="Nº de rastreo"> <input type="text" id="url-' + o.id + '" placeholder="URL de rastreo (opcional)"> <button class="btn" type="button" data-ship="' + o.id + '">Marcar enviado</button>'
+      : '') + '</td></tr>').join('');
+  $('orders').innerHTML = (data.orders || []).length
+    ? '<table><tr><th>Orden</th><th>Cliente</th><th>Productos</th><th>Total</th><th>Estado</th><th>Envío</th></tr>' + rows + '</table>'
+    : '<p class="note">Todavía no hay órdenes.</p>';
+  document.querySelectorAll('[data-ship]').forEach((b) => b.addEventListener('click', async () => {
+    const id = b.dataset.ship;
+    const res2 = await fetch('/api/admin/ship', {
+      method: 'POST', headers: headers(),
+      body: JSON.stringify({ orderId: id, trackingNumber: $('trk-' + id).value || null, trackingUrl: $('url-' + id).value || null }),
+    });
+    const d2 = await res2.json().catch(() => ({}));
+    if (!res2.ok) alert('Error: ' + (d2.reason || res2.status));
+    loadOrders();
+  }));
+  return true;
+}
+$('enter').addEventListener('click', async () => {
+  KEY = $('admin-key').value.trim();
+  sessionStorage.setItem('gbn_store_admin', KEY);
+  await loadOrders();
+});
+$('refresh').addEventListener('click', loadOrders);
+$('push-send').addEventListener('click', async () => {
+  const res = await fetch('/api/admin/push-test', { method: 'POST', headers: headers(), body: JSON.stringify({ email: $('push-email').value.trim() }) });
+  const data = await res.json().catch(() => ({}));
+  $('push-result').textContent = res.ok ? JSON.stringify(data.push) : ('Error: ' + (data.reason || res.status));
+});
+if (KEY) loadOrders();
+</script>
+</body>
+</html>

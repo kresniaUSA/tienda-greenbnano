@@ -1,0 +1,4 @@
+/api/* /.netlify/functions/api 200
+/webhook/stripe /.netlify/functions/stripe-webhook 200
+/r/:code /?ref=:code 302
+/* /index.html 200

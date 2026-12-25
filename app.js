@@ -1,0 +1,675 @@
+'use strict';
+/* GreenBnano store — front-end logic.
+ * Prices shown here are a MIRROR for display; the server re-prices
+ * every cart at checkout and the GB Suma engine settles all points.
+ * A purchase becomes an order ONLY through the Stripe webhook — this
+ * page never declares an order on its own. */
+
+const PRODUCTS = window.GBN_PRODUCTS || [];
+const BY_SKU = Object.fromEntries(PRODUCTS.map((p) => [p.sku, p]));
+const PROTOCOL_ORDER = ['nano-oxigeno', 'epimatrix', 'agedefy', 'serum'];
+
+const T = {
+  es: {
+    tagline: 'TODO COMIENZA EN TUS CÉLULAS.', navHome: 'Inicio', navAbout: 'Nosotros', navTech: 'Tecnología', navCollection: 'La Colección', navAccount: 'Mi cuenta',
+    heroTitle: 'Vive tu ritual de longevidad',
+    heroSub: 'Nanotecnología epigenética que puede apoyar tu energía, tu piel y tu vitalidad. Sin atajos: un ritual diario, nivel premium.',
+    heroCta: 'Ver la Trilogía', heroSuma: 'Conoce GB Suma',
+    gbsumaHomeTitle: 'GB Suma',
+    gbsumaExplain: 'Mientras cuidas tu salud, compartes, acumulas recompensas que se traducen en productos gratis — para que sigas cuidando siempre tu salud y la de tus seres queridos.',
+    catalog: 'La Colección', catalogSub: 'Cuatro fórmulas, un solo ritual. Toca un producto para ver su ficha y su protocolo de uso.',
+    slidePhoto: 'Foto del producto', slideProtocol: 'Protocolo de uso', prevSlide: 'Anterior', nextSlide: 'Siguiente',
+    dose: 'Dosis', add: 'Agregar', added: 'En tu carrito', details: 'Ver ficha', close: 'Cerrar', benefits: 'Beneficios', consult: 'Consulta a tu profesional de salud.',
+    cart: 'Carrito', cartEmpty: 'Tu carrito está vacío.', qty: 'Cantidad', remove: 'Quitar',
+    subtotal: 'Subtotal', shipping: 'Envío', shippingNote: 'Envío según tu pedido: 1 producto $9 · 2 productos $11 · 3 o más $15.', total: 'Total',
+    checkout: 'Ir a pagar', keepShopping: 'Seguir viendo',
+    checkoutTitle: 'Finaliza tu compra', emptyCheckout: 'Tu carrito está vacío. Vuelve a la tienda y elige tu ritual.',
+    yourData: 'Tus datos', name: 'Nombre completo', email: 'Correo electrónico',
+    addressLine: 'Dirección', city: 'Ciudad', state: 'Estado', zip: 'Código postal', phone: 'Teléfono (opcional)',
+    payTitle: 'Pago', payNote: 'Pago seguro con Stripe: tarjeta, Apple Pay y Google Pay. Tu tarjeta la procesa Stripe; nunca pasa por nuestros servidores.',
+    payNow: 'Pagar', processing: 'Procesando…', continueToPay: 'Continuar al pago',
+    payLaunchNote: 'El pago en línea se activa el día del lanzamiento de la tienda. Todo lo demás ya está listo: explora la colección y arma tu ritual.',
+    gbsumaTitle: 'GB Suma — en esta compra',
+    accessCodeLabel: 'Tu código personal GB Suma (está en tu correo de bienvenida)',
+    yourBalance: 'Tu saldo GB Suma', pointsWord: 'puntos', pointsValueNote: '1,000 puntos = $1',
+    balanceLine: (pts, val) => 'Tu saldo: ' + pts + ' puntos (' + val + ')',
+    applyPoints: 'Aplicar mis puntos en esta compra', pointsDiscount: 'Descuento con puntos',
+    youEarn: 'Con esta compra sumas', autoShip: 'Auto-envío mensual',
+    autoShipNote: 'Recibe tu ritual cada mes, el mismo día de tu primera compra, y suma casi el doble de puntos. Puedes cancelarlo cuando quieras.',
+    youEarnAuto: 'Con auto-envío sumas',
+    referralFieldLabel: '¿Te compartieron un código de referido?', referralPlaceholder: 'Código de referido (opcional)',
+    orderSummary: 'Resumen de tu orden',
+    formError: 'Revisa tu nombre, tu correo y tu dirección.',
+    invalidCode: 'Ese código GB Suma no coincide con tu correo. Revísalo en tu correo de bienvenida e inténtalo de nuevo.',
+    noPoints: 'No tienes puntos disponibles para aplicar en esta compra.',
+    motorDown: 'No pudimos consultar tu saldo GB Suma en este momento. Inténtalo de nuevo en unos minutos.',
+    payError: 'El pago no se completó. Revisa los datos de tu tarjeta e inténtalo de nuevo.',
+    orderDone: '¡Gracias por tu compra!', orderFolio: 'Folio de tu orden', emailSentTo: 'Te enviamos la confirmación a',
+    doneNote: 'Tu pago quedó confirmado con Stripe. En unos momentos recibirás tu correo de confirmación con el detalle de tu orden y tus puntos GB Suma.',
+    newBalance: 'Tu nuevo saldo GB Suma', autoShipOn: 'Auto-envío mensual activado: tu próximo ritual llega en un mes y sumaste puntos extra.',
+    backToShop: 'Volver a la tienda', rights: 'Todos los derechos reservados.',
+    whoTitle: 'Quiénes somos', whoBody: 'Somos GreenBnano, una compañía de tecnología de longevidad. Unimos ciencia de vanguardia con lo mejor de la naturaleza para crear fórmulas que pueden apoyar tu bienestar desde la raíz: tus células.',
+    whatTitle: 'Qué hacemos', whatBody: 'Creamos gotas, cápsulas y cuidado para la piel con nanotecnología epigenética, pensados para acompañar tu energía, tu enfoque y tu vitalidad todos los días. Estándar de lujo, sin excepción: ingredientes seleccionados y una presentación a la altura de lo que llevas dentro.',
+    whyTitle: 'Por qué lo hacemos', whyBody: 'Porque vivir más no basta: hay que vivir mejor. Te acompañamos con honestidad y con ciencia — sin promesas milagro, con un ritual diario que sí puedes sostener, para ti y para los tuyos.',
+    techTitle: 'La ciencia detrás', techHeadline: 'Nanotecnología epigenética',
+    techBody: 'La epigenética estudia cómo tu estilo de vida puede influir en la forma en que tus genes se expresan, sin cambiar tu ADN. La nanotecnología trabaja a una escala miles de veces más pequeña que el grosor de un cabello, para que los nutrientes puedan aprovecharse mejor. Juntas, pueden apoyar tu oxigenación celular, tu energía y la regeneración natural de tu cuerpo.',
+    techPoints: ['Partículas a escala nanométrica', 'Inspirada en la ciencia epigenética', 'Hecha para tu ritual de cada día'],
+    aboutTitle: 'Sobre GreenBnano', aboutHeadline: 'Somos algo más que suplementos.',
+    accountTitle: 'Mi cuenta GB Suma',
+    accountExplain: 'Consulta tu saldo con tu correo y tu código personal GB Suma (llegó en tu correo de bienvenida).',
+    seeBalance: 'Ver mi saldo', accountBalance: 'Tu saldo de puntos', pointsValue: 'Valor en productos', spinsWord: 'Giros de ruleta',
+    accountApplyNote: 'Aplica tus puntos como descuento en tu próxima compra, aquí mismo en la tienda.',
+    accountAutoShip: 'Tu auto-envío mensual',
+    accountManageNote: 'Tu auto-envío y el detalle completo de tu cuenta viven en tu página GB Suma:',
+    goSuma: 'Ir a GB Suma',
+    referralTitle: 'Comparte y suma',
+    referralExplain: 'Comparte tu link con tus seres queridos. Cuando compren en la tienda con tu link, tú sumas recompensas en tu cuenta GB Suma.',
+    referralLinkLabel: 'Tu link personal', copyCode: 'Copiar', copiedCode: '¡Copiado!',
+    pushTitle: 'Avisos en tu teléfono',
+    pushExplain: 'Activa las notificaciones para saber cuándo tu pedido va en camino y seguir tus puntos GB Suma.',
+    pushIosNote: 'En iPhone: primero instala la tienda en tu pantalla de inicio (Compartir → Agregar a pantalla de inicio) y ábrela desde ahí para poder activar los avisos.',
+    pushBtn: 'Activar notificaciones', pushDone: 'Notificaciones activadas. ¡Gracias!',
+    installApp: 'Instalar la app de la tienda',
+  },
+  en: {
+    tagline: 'WHERE LONGEVITY BEGINS.', navHome: 'Home', navAbout: 'About us', navTech: 'Technology', navCollection: 'The Collection', navAccount: 'My account',
+    heroTitle: 'Live your longevity ritual',
+    heroSub: 'Epigenetic nanotechnology that may support your energy, your skin and your vitality. No shortcuts: a daily ritual, premium level.',
+    heroCta: 'See the Trilogy', heroSuma: 'Discover GB Suma',
+    gbsumaHomeTitle: 'GB Suma',
+    gbsumaExplain: 'While you care for your health, you share, you accumulate rewards that become free products — so you can always keep caring for your health and your loved ones\u2019.',
+    catalog: 'The Collection', catalogSub: 'Four formulas, one ritual. Tap a product to see its details and its how-to-use protocol.',
+    slidePhoto: 'Product photo', slideProtocol: 'How-to-use protocol', prevSlide: 'Previous', nextSlide: 'Next',
+    dose: 'Dosage', add: 'Add', added: 'In your cart', details: 'View details', close: 'Close', benefits: 'Benefits', consult: 'Consult your health professional.',
+    cart: 'Cart', cartEmpty: 'Your cart is empty.', qty: 'Quantity', remove: 'Remove',
+    subtotal: 'Subtotal', shipping: 'Shipping', shippingNote: 'Shipping by order size: 1 product $9 · 2 products $11 · 3 or more $15.', total: 'Total',
+    checkout: 'Go to checkout', keepShopping: 'Keep browsing',
+    checkoutTitle: 'Complete your order', emptyCheckout: 'Your cart is empty. Head back to the store and choose your ritual.',
+    yourData: 'Your details', name: 'Full name', email: 'Email address',
+    addressLine: 'Address', city: 'City', state: 'State', zip: 'ZIP code', phone: 'Phone (optional)',
+    payTitle: 'Payment', payNote: 'Secure payment with Stripe: card, Apple Pay and Google Pay. Your card is processed by Stripe; it never touches our servers.',
+    payNow: 'Pay', processing: 'Processing…', continueToPay: 'Continue to payment',
+    payLaunchNote: 'Online payment goes live on the store\u2019s launch day. Everything else is ready: browse the collection and build your ritual.',
+    gbsumaTitle: 'GB Suma — in this order',
+    accessCodeLabel: 'Your personal GB Suma code (it is in your welcome email)',
+    yourBalance: 'Your GB Suma balance', pointsWord: 'points', pointsValueNote: '1,000 points = $1',
+    balanceLine: (pts, val) => 'Your balance: ' + pts + ' points (' + val + ')',
+    applyPoints: 'Apply my points to this order', pointsDiscount: 'Points discount',
+    youEarn: 'With this order you earn', autoShip: 'Monthly auto-ship',
+    autoShipNote: 'Receive your ritual every month, on the same day as your first purchase, and earn almost double the points. You can cancel whenever you want.',
+    youEarnAuto: 'With auto-ship you earn',
+    referralFieldLabel: 'Did someone share a referral code with you?', referralPlaceholder: 'Referral code (optional)',
+    orderSummary: 'Your order summary',
+    formError: 'Please check your name, email and address.',
+    invalidCode: 'That GB Suma code does not match your email. Check your welcome email and try again.',
+    noPoints: 'You have no points available to apply to this order.',
+    motorDown: 'We could not check your GB Suma balance right now. Please try again in a few minutes.',
+    payError: 'The payment did not go through. Check your card details and try again.',
+    orderDone: 'Thank you for your order!', orderFolio: 'Your order number', emailSentTo: 'We sent the confirmation to',
+    doneNote: 'Your payment is confirmed with Stripe. Your confirmation email with your order details and your GB Suma points will arrive in a few moments.',
+    newBalance: 'Your new GB Suma balance', autoShipOn: 'Monthly auto-ship is on: your next ritual arrives in a month and you earned extra points.',
+    backToShop: 'Back to the store', rights: 'All rights reserved.',
+    whoTitle: 'Who we are', whoBody: 'We are GreenBnano, a longevity technology company. We bring cutting-edge science together with the best of nature to create formulas that may support your wellbeing from the root: your cells.',
+    whatTitle: 'What we do', whatBody: 'We create drops, capsules and skin care with epigenetic nanotechnology, made to accompany your energy, your focus and your vitality every day. A luxury standard, no exceptions: selected ingredients and a presentation worthy of what you carry inside.',
+    whyTitle: 'Why we do it', whyBody: 'Because living longer is not enough: you have to live better. We walk with you with honesty and science — no miracle promises, just a daily ritual you can actually keep, for you and yours.',
+    techTitle: 'The science behind it', techHeadline: 'Epigenetic nanotechnology',
+    techBody: 'Epigenetics studies how your lifestyle may influence the way your genes are expressed, without changing your DNA. Nanotechnology works at a scale thousands of times smaller than the thickness of a hair, so nutrients can be put to better use. Together, they may support your cellular oxygenation, your energy and your body\u2019s natural regeneration.',
+    techPoints: ['Nanometric-scale particles', 'Inspired by epigenetic science', 'Made for your everyday ritual'],
+    aboutTitle: 'About GreenBnano', aboutHeadline: 'We are more than supplements.',
+    accountTitle: 'My GB Suma account',
+    accountExplain: 'Check your balance with your email and your personal GB Suma code (it arrived in your welcome email).',
+    seeBalance: 'See my balance', accountBalance: 'Your points balance', pointsValue: 'Value in products', spinsWord: 'Wheel spins',
+    accountApplyNote: 'Apply your points as a discount on your next order, right here in the store.',
+    accountAutoShip: 'Your monthly auto-ship',
+    accountManageNote: 'Your auto-ship and the full detail of your account live on your GB Suma page:',
+    goSuma: 'Go to GB Suma',
+    referralTitle: 'Share and earn',
+    referralExplain: 'Share your link with your loved ones. When they buy in the store with your link, you earn rewards in your GB Suma account.',
+    referralLinkLabel: 'Your personal link', copyCode: 'Copy', copiedCode: 'Copied!',
+    pushTitle: 'Notifications on your phone',
+    pushExplain: 'Turn on notifications to know when your order is on its way and to follow your GB Suma points.',
+    pushIosNote: 'On iPhone: first install the store on your home screen (Share → Add to Home Screen) and open it from there to turn on notifications.',
+    pushBtn: 'Turn on notifications', pushDone: 'Notifications are on. Thank you!',
+    installApp: 'Install the store app',
+  },
+};
+
+// ---------------- state ----------------
+const $ = (id) => document.getElementById(id);
+const money = (cents) => '$' + (cents / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fmtPts = (n) => Number(n || 0).toLocaleString('en-US');
+const state = {
+  lang: localStorage.getItem('gbn_lang') || 'es',
+  cart: JSON.parse(localStorage.getItem('gbn_cart') || '[]'),
+  config: null,
+  stripe: null,
+  elements: null,
+  clientSecret: null,
+  intentTotals: null,
+  member: JSON.parse(sessionStorage.getItem('gbn_member') || 'null'),
+  capturedFingerprint: null,
+  deferredInstall: null,
+};
+const t = () => T[state.lang];
+if (new URLSearchParams(location.search).get('ref')) {
+  localStorage.setItem('gbn_ref', new URLSearchParams(location.search).get('ref').toLowerCase());
+}
+const refCode = () => localStorage.getItem('gbn_ref') || '';
+
+function shippingFor(items) {
+  const units = items.reduce((s, i) => s + i.qty, 0);
+  if (units === 0) return 0;
+  if (items.some((i) => i.sku === 'TRINITY') || units >= 3) return 1500;
+  if (units === 2) return 1100;
+  return 900;
+}
+function cartDetailed() {
+  return state.cart.filter((l) => BY_SKU[l.sku]).map((l) => ({ ...BY_SKU[l.sku], qty: l.qty }));
+}
+function cartTotals() {
+  const items = cartDetailed();
+  const subtotal = items.reduce((s, p) => s + p.priceCents * p.qty, 0);
+  const shipping = shippingFor(items.map((p) => ({ sku: p.sku, qty: p.qty })));
+  return { items, subtotal, shipping, total: subtotal + shipping };
+}
+function saveCart() { localStorage.setItem('gbn_cart', JSON.stringify(state.cart)); }
+
+// ---------------- i18n ----------------
+function applyLang() {
+  document.documentElement.lang = state.lang;
+  document.querySelectorAll('[data-t]').forEach((el) => {
+    const v = t()[el.dataset.t];
+    if (typeof v === 'string') el.textContent = v;
+  });
+  document.querySelectorAll('[data-t-ph]').forEach((el) => {
+    const v = t()[el.dataset.tPh];
+    if (typeof v === 'string') el.placeholder = v;
+  });
+  $('lang-es').classList.toggle('active', state.lang === 'es');
+  $('lang-en').classList.toggle('active', state.lang === 'en');
+  $('tech-points').innerHTML = t().techPoints.map((p) => '<li>' + p + '</li>').join('');
+  renderProducts();
+  renderCart();
+  if (!$('view-checkout').classList.contains('hidden')) renderSummary();
+}
+
+// ---------------- products + carousels ----------------
+function slidesFor(p) {
+  const slides = [{ src: p.image, label: t().slidePhoto }];
+  for (const slug of (p.slug === 'trilogia' ? PROTOCOL_ORDER : p.protocolSlugs)) {
+    slides.push({ src: 'assets/protocolo-' + slug + '-' + state.lang + '.jpg', label: t().slideProtocol });
+  }
+  return slides;
+}
+function carouselHtml(p, idx) {
+  const slides = slidesFor(p);
+  return '<div class="carousel" data-carousel="' + p.sku + '">' +
+    '<img class="slide" data-slide src="' + slides[0].src + '" alt="' + p.name[state.lang] + '">' +
+    '<span class="slide-label" data-slide-label>' + slides[0].label + '</span>' +
+    (slides.length > 1
+      ? '<button class="nav prev" type="button" data-car-prev aria-label="' + t().prevSlide + '">‹</button>' +
+        '<button class="nav next" type="button" data-car-next aria-label="' + t().nextSlide + '">›</button>' +
+        '<div class="dots" data-dots>' + slides.map((_, i) => '<span class="' + (i === 0 ? 'on' : '') + '"></span>').join('') + '</div>'
+      : '') +
+    '</div>';
+}
+const carState = {};
+function wireCarousel(root, p) {
+  const el = root.querySelector('[data-carousel="' + p.sku + '"]');
+  if (!el) return;
+  const slides = slidesFor(p);
+  carState[p.sku] = 0;
+  const show = (i) => {
+    carState[p.sku] = (i + slides.length) % slides.length;
+    const img = el.querySelector('[data-slide]');
+    img.src = slides[carState[p.sku]].src;
+    img.classList.remove('fade-in'); void img.offsetWidth; img.classList.add('fade-in');
+    const labelEl = el.querySelector('[data-slide-label]');
+    labelEl.textContent = slides[carState[p.sku]].label;
+    /* Protocol cards carry their own baked-in title; the floating label
+       would overlap it, so the label only marks the photo slide. */
+    labelEl.style.display = slides[carState[p.sku]].src.includes('protocolo') ? 'none' : '';
+    el.querySelectorAll('[data-dots] span').forEach((d, j) => d.classList.toggle('on', j === carState[p.sku]));
+  };
+  const prev = el.querySelector('[data-car-prev]');
+  const next = el.querySelector('[data-car-next]');
+  if (prev) prev.addEventListener('click', (e) => { e.stopPropagation(); show(carState[p.sku] - 1); });
+  if (next) next.addEventListener('click', (e) => { e.stopPropagation(); show(carState[p.sku] + 1); });
+  let touchX = null;
+  el.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+  el.addEventListener('touchend', (e) => {
+    if (touchX == null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 34) show(carState[p.sku] + (dx < 0 ? 1 : -1));
+    touchX = null;
+  }, { passive: true });
+}
+
+function renderProducts() {
+  const grid = $('product-grid');
+  grid.innerHTML = PRODUCTS.map((p) =>
+    '<article class="card">' + carouselHtml(p) +
+    '<div class="card-body"><h3>' + p.name[state.lang] + '</h3>' +
+    '<p class="hook">' + p.hook[state.lang] + '</p>' +
+    '<p class="price">' + money(p.priceCents) + '</p>' +
+    '<div class="card-actions">' +
+    '<button class="btn" type="button" data-add="' + p.sku + '">' + t().add + '</button>' +
+    '<button class="btn ghost" type="button" data-details="' + p.sku + '">' + t().details + '</button>' +
+    '</div></div></article>').join('');
+  PRODUCTS.forEach((p) => wireCarousel(grid, p));
+  grid.querySelectorAll('[data-add]').forEach((b) => b.addEventListener('click', () => { addToCart(b.dataset.add); b.textContent = t().added; setTimeout(() => { b.textContent = t().add; }, 1200); }));
+  grid.querySelectorAll('[data-details]').forEach((b) => b.addEventListener('click', () => openProduct(b.dataset.details)));
+}
+
+function openProduct(sku) {
+  const p = BY_SKU[sku];
+  if (!p) return;
+  $('product-detail').innerHTML =
+    carouselHtml(p) +
+    '<h3>' + p.name[state.lang] + '</h3>' +
+    '<p class="dose">' + t().dose + ': ' + p.dose[state.lang] + ' · ' + money(p.priceCents) + '</p>' +
+    '<p class="desc">' + p.desc[state.lang] + '</p>' +
+    '<h4>' + t().benefits + '</h4><ul>' + p.benefits[state.lang].map((b) => '<li>' + b + '</li>').join('') + '</ul>' +
+    '<p class="consult">' + t().consult + '</p>' +
+    '<button class="btn" type="button" id="detail-add">' + t().add + ' · ' + money(p.priceCents) + '</button>';
+  wireCarousel($('product-detail'), p);
+  $('detail-add').addEventListener('click', () => { addToCart(sku); closeOverlay('product-overlay'); openCart(); });
+  $('product-overlay').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+function closeOverlay(id) { $(id).classList.add('hidden'); document.body.style.overflow = ''; }
+
+// ---------------- cart ----------------
+function addToCart(sku) {
+  const line = state.cart.find((l) => l.sku === sku);
+  if (line) line.qty = Math.min(99, line.qty + 1); else state.cart.push({ sku, qty: 1 });
+  saveCart(); renderCart();
+}
+function setQty(sku, qty) {
+  state.cart = state.cart.filter((l) => !(l.sku === sku && qty <= 0));
+  const line = state.cart.find((l) => l.sku === sku);
+  if (line) line.qty = Math.min(99, qty);
+  saveCart(); renderCart();
+  if (!$('view-checkout').classList.contains('hidden')) { resetIntent(); renderSummary(); }
+}
+function renderCart() {
+  const { items, subtotal, shipping, total } = cartTotals();
+  const count = items.reduce((s, p) => s + p.qty, 0);
+  $('cart-count').textContent = count;
+  $('cart-count').classList.toggle('hidden', count === 0);
+  $('cart-empty').classList.toggle('hidden', items.length > 0);
+  $('cart-totals').classList.toggle('hidden', items.length === 0);
+  $('cart-lines').innerHTML = items.map((p) =>
+    '<div class="line"><img src="' + p.image + '" alt="">' +
+    '<div class="grow"><p><strong>' + p.name[state.lang] + '</strong></p>' +
+    '<p class="note">' + money(p.priceCents) + '</p>' +
+    '<span class="qty-ctrl"><button type="button" data-dec="' + p.sku + '">−</button><span>' + p.qty + '</span><button type="button" data-inc="' + p.sku + '">+</button></span> ' +
+    '<button class="link-btn" type="button" data-del="' + p.sku + '">' + t().remove + '</button></div>' +
+    '<p><strong>' + money(p.priceCents * p.qty) + '</strong></p></div>').join('');
+  $('cart-subtotal').textContent = money(subtotal);
+  $('cart-shipping').textContent = money(shipping);
+  $('cart-total').textContent = money(total);
+  $('cart-lines').querySelectorAll('[data-inc]').forEach((b) => b.addEventListener('click', () => setQty(b.dataset.inc, (state.cart.find((l) => l.sku === b.dataset.inc) || {}).qty + 1)));
+  $('cart-lines').querySelectorAll('[data-dec]').forEach((b) => b.addEventListener('click', () => setQty(b.dataset.dec, (state.cart.find((l) => l.sku === b.dataset.dec) || {}).qty - 1)));
+  $('cart-lines').querySelectorAll('[data-del]').forEach((b) => b.addEventListener('click', () => setQty(b.dataset.del, 0)));
+}
+function openCart() { $('cart-overlay').classList.remove('hidden'); $('cart-drawer').classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
+function closeCart() { $('cart-overlay').classList.add('hidden'); $('cart-drawer').classList.add('hidden'); document.body.style.overflow = ''; }
+
+// ---------------- views ----------------
+function showView(name) {
+  for (const v of ['shop', 'checkout', 'done', 'account']) {
+    $('view-' + v).classList.toggle('hidden', v !== name);
+  }
+  window.scrollTo({ top: 0 });
+  if (name === 'checkout') { resetIntent(); renderSummary(); refreshEarnPreview(); maybeCaptureCart(); }
+}
+
+// ---------------- motor helpers ----------------
+async function motorGet(pathAndQuery) {
+  const cfg = state.config;
+  const res = await fetch(cfg.motorBase + pathAndQuery, { headers: { 'x-gbsuma-storefront-key': cfg.storefrontKey } });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) { const e = new Error(data.reason || ('HTTP ' + res.status)); e.data = data; throw e; }
+  return data;
+}
+async function motorPost(pathname, bodyObj) {
+  const cfg = state.config;
+  const res = await fetch(cfg.motorBase + pathname, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-gbsuma-storefront-key': cfg.storefrontKey },
+    body: JSON.stringify(bodyObj),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) { const e = new Error(data.reason || ('HTTP ' + res.status)); e.data = data; throw e; }
+  return data;
+}
+async function checkBalance(email, code) {
+  return motorGet('/api/balance?email=' + encodeURIComponent(email) + (code ? '&code=' + encodeURIComponent(code) : ''));
+}
+function beacon(email) {
+  const code = ($('f-ref').value || '').trim().toLowerCase() || refCode();
+  if (!email || !code) return;
+  motorPost('/api/attribute', { email, code }).catch(() => {});
+}
+function cartFingerprint(items) {
+  return items.map((i) => i.sku + ':' + i.qty).sort().join('|');
+}
+function maybeCaptureCart() {
+  const email = ($('f-email').value || '').trim().toLowerCase();
+  const { items, subtotal } = cartTotals();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || items.length === 0) return;
+  const fp = email + '|' + cartFingerprint(items.map((p) => ({ sku: p.sku, qty: p.qty })));
+  if (state.capturedFingerprint === fp) return;
+  state.capturedFingerprint = fp;
+  motorPost('/api/cart-capture', {
+    email,
+    items: items.map((p) => ({ sku: p.sku, name: p.name.en, quantity: p.qty, priceCents: p.priceCents })),
+    totalCents: subtotal,
+  }).catch(() => { state.capturedFingerprint = null; });
+}
+
+// ---------------- checkout ----------------
+function resetIntent() {
+  state.clientSecret = null; state.intentTotals = null; state.elements = null;
+  $('payment-element').classList.add('hidden');
+  $('payment-element').innerHTML = '';
+  updatePayButton();
+}
+function updatePayButton() {
+  const btn = $('pay-btn');
+  if (!state.config) return;
+  if (!state.config.paymentsEnabled) {
+    btn.disabled = true;
+    btn.querySelector('span').textContent = t().payNow;
+    $('pay-amount').textContent = '';
+    $('pay-launch-note').textContent = t().payLaunchNote;
+    $('pay-launch-note').classList.remove('hidden');
+    return;
+  }
+  $('pay-launch-note').classList.add('hidden');
+  btn.disabled = false;
+  btn.querySelector('span').textContent = state.clientSecret ? t().payNow : t().continueToPay;
+  const totals = state.intentTotals || cartTotals();
+  $('pay-amount').textContent = money(totals.totalCents != null ? totals.totalCents : totals.total);
+}
+function renderSummary() {
+  const { items, subtotal, shipping, total } = cartTotals();
+  $('checkout-empty').classList.toggle('hidden', items.length > 0);
+  $('checkout-main').classList.toggle('hidden', items.length === 0);
+  $('summary-lines').innerHTML = items.map((p) =>
+    '<div class="line"><img src="' + p.image + '" alt=""><div class="grow"><p><strong>' + p.name[state.lang] + '</strong> × ' + p.qty + '</p></div><p><strong>' + money(p.priceCents * p.qty) + '</strong></p></div>').join('');
+  const discount = state.intentTotals ? state.intentTotals.discountCents : 0;
+  $('row-discount').classList.toggle('hidden', !(discount > 0));
+  $('sum-discount').textContent = '-' + money(discount);
+  $('sum-subtotal').textContent = money(subtotal);
+  $('sum-shipping').textContent = money(shipping);
+  $('sum-total').textContent = money(state.intentTotals ? state.intentTotals.totalCents : total);
+  updatePayButton();
+}
+async function refreshEarnPreview() {
+  const { subtotal } = cartTotals();
+  if (subtotal <= 0 || !state.config) return;
+  try {
+    const offer = await motorGet('/api/offer?subtotalCents=' + subtotal);
+    const autoship = $('f-autoship').checked;
+    const pts = autoship ? offer.autoship.points : offer.normal.points;
+    $('earn-line').textContent = (autoship ? t().youEarnAuto : t().youEarn) + ': ' + fmtPts(pts) + ' ' + t().pointsWord;
+    $('earn-preview').textContent = $('earn-line').textContent;
+  } catch { /* preview is decorative; the engine settles the real numbers */ }
+}
+function showCheckoutError(msg) {
+  const box = $('checkout-error');
+  box.textContent = msg;
+  box.classList.remove('hidden');
+  box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+async function createIntentAndMount() {
+  const name = $('f-name').value.trim();
+  const email = $('f-email').value.trim().toLowerCase();
+  const address = {
+    name, line1: $('f-line1').value.trim(), city: $('f-city').value.trim(),
+    state: $('f-state').value.trim(), postalCode: $('f-zip').value.trim(),
+    country: 'US', phone: $('f-phone').value.trim() || null,
+  };
+  if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || !address.line1 || !address.city || !address.postalCode) {
+    showCheckoutError(t().formError);
+    return;
+  }
+  beacon(email);
+  maybeCaptureCart();
+  const applyPoints = $('f-apply-points').checked;
+  const accessCode = $('f-code').value.trim();
+  if (applyPoints && !accessCode) { showCheckoutError(t().invalidCode); return; }
+  const btn = $('pay-btn');
+  btn.disabled = true; btn.querySelector('span').textContent = t().processing;
+  try {
+    const res = await fetch('/api/checkout-intent', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email, name, address,
+        items: state.cart.map((l) => ({ sku: l.sku, quantity: l.qty })),
+        lang: state.lang, applyPoints, accessCode: applyPoints ? accessCode : undefined,
+        autoship: $('f-autoship').checked,
+        refCode: ($('f-ref').value || '').trim().toLowerCase() || refCode() || undefined,
+      }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) {
+      const reason = data.reason || '';
+      showCheckoutError(reason === 'invalid_code' ? t().invalidCode : reason === 'no_points_available' ? t().noPoints : reason === 'motor_unavailable' ? t().motorDown : t().payError);
+      return;
+    }
+    state.clientSecret = data.clientSecret;
+    state.intentTotals = data.totals;
+    state.pendingOrder = { orderId: data.orderId, email, autoship: $('f-autoship').checked };
+    if (!state.stripe) state.stripe = window.Stripe(state.config.publishableKey);
+    state.elements = state.stripe.elements({ clientSecret: data.clientSecret, appearance: { theme: 'night', variables: { colorPrimary: '#c9a227' } } });
+    const paymentEl = state.elements.create('payment');
+    $('payment-element').innerHTML = '';
+    paymentEl.mount('#payment-element');
+    $('payment-element').classList.remove('hidden');
+    renderSummary();
+  } catch (e) {
+    showCheckoutError(t().payError);
+  } finally {
+    btn.disabled = false;
+    updatePayButton();
+  }
+}
+
+async function confirmPay() {
+  const btn = $('pay-btn');
+  btn.disabled = true; btn.querySelector('span').textContent = t().processing;
+  try {
+    const { error, paymentIntent } = await state.stripe.confirmPayment({
+      elements: state.elements,
+      redirect: 'if_required',
+    });
+    if (error) { showCheckoutError(error.message || t().payError); return; }
+    if (paymentIntent && paymentIntent.status === 'succeeded') {
+      const order = state.pendingOrder || {};
+      state.cart = []; saveCart(); renderCart();
+      $('done-folio').textContent = order.orderId || '';
+      $('done-email').textContent = order.email || '';
+      $('done-autoship').classList.toggle('hidden', !order.autoship);
+      showView('done');
+      setupPushBox(order.email);
+      // Best effort: show the new balance once the engine has credited
+      // the order through the webhook (usually seconds).
+      const code = $('f-code').value.trim();
+      if (order.email && code) {
+        setTimeout(async () => {
+          try {
+            const bal = await checkBalance(order.email, code);
+            if (bal.codeVerified) {
+              $('done-balance').textContent = fmtPts(bal.pointsBalance);
+              $('done-points').classList.remove('hidden');
+            }
+          } catch { /* the confirmation email carries the numbers regardless */ }
+        }, 4000);
+      }
+    } else {
+      showCheckoutError(t().payError);
+    }
+  } catch (e) {
+    showCheckoutError(t().payError);
+  } finally {
+    btn.disabled = false;
+    updatePayButton();
+  }
+}
+
+// ---------------- account ----------------
+async function submitAccount(e) {
+  e.preventDefault();
+  const email = $('a-email').value.trim().toLowerCase();
+  const code = $('a-code').value.trim();
+  const err = $('account-error');
+  err.classList.add('hidden');
+  try {
+    const bal = await checkBalance(email, code);
+    if (!bal.codeVerified) throw new Error('invalid_code');
+    state.member = { email, code };
+    sessionStorage.setItem('gbn_member', JSON.stringify(state.member));
+    $('acc-points').textContent = fmtPts(bal.pointsBalance);
+    $('acc-value').textContent = money(Math.round((bal.pointsBalance * 100) / 1000));
+    $('acc-spins').textContent = fmtPts(bal.spins);
+    if (bal.referralLink) {
+      $('acc-ref-link').textContent = bal.referralLink;
+      $('acc-ref-link').href = bal.referralLink;
+      $('acc-referral').classList.remove('hidden');
+    } else {
+      $('acc-referral').classList.add('hidden');
+    }
+    $('account-panel').classList.remove('hidden');
+    beacon(email);
+  } catch (ex) {
+    err.textContent = t().invalidCode;
+    err.classList.remove('hidden');
+  }
+}
+
+// ---------------- push ----------------
+function urlB64ToUint8Array(b64) {
+  const padding = '='.repeat((4 - (b64.length % 4)) % 4);
+  const base64 = (b64 + padding).replace(/-/g, '+').replace(/_/g, '/');
+  const raw = atob(base64);
+  return Uint8Array.from([...raw].map((c) => c.charCodeAt(0)));
+}
+function isIos() { return /iphone|ipad|ipod/i.test(navigator.userAgent); }
+function isStandalone() { return window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; }
+async function setupPushBox(email) {
+  const box = $('push-box');
+  const supported = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  if (!state.config || !state.config.vapidPublicKey) { box.classList.add('hidden'); return; }
+  if (!supported) {
+    if (isIos() && !isStandalone()) {
+      box.classList.remove('hidden');
+      $('push-ios-note').classList.remove('hidden');
+      $('push-btn').classList.add('hidden');
+    } else {
+      box.classList.add('hidden');
+    }
+    return;
+  }
+  box.classList.remove('hidden');
+  if (Notification.permission === 'granted') {
+    try {
+      const reg = await navigator.serviceWorker.ready;
+      const existing = await reg.pushManager.getSubscription();
+      if (existing) { $('push-done').classList.remove('hidden'); $('push-btn').classList.add('hidden'); return; }
+    } catch { /* fall through to the button */ }
+  }
+  $('push-btn').onclick = async () => {
+    try {
+      const permission = await Notification.requestPermission();
+      if (permission !== 'granted') return;
+      const reg = await navigator.serviceWorker.ready;
+      const sub = await reg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlB64ToUint8Array(state.config.vapidPublicKey),
+      });
+      await fetch('/api/push-subscribe', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ subscription: sub.toJSON(), email: email || null, userAgent: navigator.userAgent }),
+      });
+      $('push-done').classList.remove('hidden');
+      $('push-btn').classList.add('hidden');
+    } catch (e) { /* the customer can retry; nothing else depends on this */ }
+  };
+}
+
+// ---------------- wiring ----------------
+document.addEventListener('DOMContentLoaded', async () => {
+  $('lang-es').addEventListener('click', () => { state.lang = 'es'; localStorage.setItem('gbn_lang', 'es'); applyLang(); });
+  $('lang-en').addEventListener('click', () => { state.lang = 'en'; localStorage.setItem('gbn_lang', 'en'); applyLang(); });
+  $('cart-open').addEventListener('click', openCart);
+  $('cart-close').addEventListener('click', closeCart);
+  $('cart-overlay').addEventListener('click', closeCart);
+  $('cart-keep').addEventListener('click', closeCart);
+  $('cart-checkout').addEventListener('click', () => { closeCart(); showView('checkout'); });
+  $('product-close').addEventListener('click', () => closeOverlay('product-overlay'));
+  $('product-overlay').addEventListener('click', (e) => { if (e.target === $('product-overlay')) closeOverlay('product-overlay'); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeOverlay('product-overlay'); closeCart(); } });
+  $('brand-home').addEventListener('click', (e) => { e.preventDefault(); showView('shop'); });
+  document.querySelectorAll('[data-nav="shop"]').forEach((a) => a.addEventListener('click', () => showView('shop')));
+  $('nav-account').addEventListener('click', (e) => { e.preventDefault(); showView('account'); });
+  $('done-back').addEventListener('click', () => showView('shop'));
+  $('account-form').addEventListener('submit', submitAccount);
+  $('acc-copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('acc-ref-link').textContent); $('acc-copied').classList.remove('hidden'); } catch { /* clipboard unavailable */ }
+  });
+  $('f-autoship').addEventListener('change', () => { resetIntent(); refreshEarnPreview(); });
+  $('f-apply-points').addEventListener('change', resetIntent);
+  $('f-code').addEventListener('blur', async () => {
+    const email = $('f-email').value.trim().toLowerCase();
+    const code = $('f-code').value.trim();
+    if (!email || !code || !state.config) return;
+    try {
+      const bal = await checkBalance(email, code);
+      if (bal.codeVerified) {
+        $('points-status').textContent = t().balanceLine(fmtPts(bal.pointsBalance), money(Math.round((bal.pointsBalance * 100) / 1000)));
+        state.member = { email, code };
+        sessionStorage.setItem('gbn_member', JSON.stringify(state.member));
+      }
+    } catch { /* the pay step re-validates and reports honestly */ }
+  });
+  $('f-email').addEventListener('blur', () => { maybeCaptureCart(); beacon($('f-email').value.trim().toLowerCase()); });
+  $('checkout-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    $('checkout-error').classList.add('hidden');
+    if (!state.clientSecret) await createIntentAndMount();
+    else await confirmPay();
+  });
+  // Prefill from a verified member session / referral landing.
+  if (state.member) { $('f-email').value = state.member.email; $('f-code').value = state.member.code; $('a-email').value = state.member.email; $('a-code').value = state.member.code; }
+  if (refCode()) $('f-ref').value = refCode();
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    state.deferredInstall = e;
+    $('install-row').classList.remove('hidden');
+  });
+  $('install-btn').addEventListener('click', async () => {
+    if (!state.deferredInstall) return;
+    state.deferredInstall.prompt();
+    await state.deferredInstall.userChoice;
+    state.deferredInstall = null;
+    $('install-row').classList.add('hidden');
+  });
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  }
+
+  try {
+    const res = await fetch('/api/config');
+    state.config = await res.json();
+  } catch {
+    state.config = { paymentsEnabled: false, paymentsMode: 'off', motorBase: 'https://gb-suma-motor.netlify.app', storefrontKey: '', vapidPublicKey: null, publishableKey: null };
+  }
+  applyLang();
+  updatePayButton();
+});
