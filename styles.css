@@ -6,15 +6,20 @@
 :root {
   color-scheme: dark;
   --bg: #0a0906;
-  --surface: #1e1912;
-  --surface-2: #2b2113;
+  --surface: #131211; /* F.5 pass 2026-12-28: panels are polished BLACK
+     glass now — the old #1e1912/#2b2113 fills read as a brown veil on
+     Coach's phone. Near-black, near-neutral (channel spread ≤2), with
+     the gold border doing the separating */
+  --surface-2: #1c1a17; /* F.5: lifted black for chips/buttons — never brown */
   --text: #fff8ea; /* VIDA 4K pass 2026-12-28 (§F.4): primary text is now
      near-white warm — body copy is never again muted gold on black */
   --dim: #e8d9ae; /* VIDA 4K: secondary text lifted from #c9ba94 to a bright
      warm sand — measured 13.9:1 on --bg and ~12.9:1 on --surface, far
      above the 7:1 floor this pass sets for secondary text */
-  --border: #5a4b28; /* VIDA 4K: panels/cards now separate from the black
-     with a real gold-brown edge instead of the old faint #3a3220 */
+  --border: #6b572c; /* VIDA 4K: panels/cards now separate from the black
+     with a real gold-brown edge instead of the old faint #3a3220.
+     F.5: brightened a step so the 1px edge reads as clean GOLD against
+     the new near-black panel fills */
   --accent: #eccd60; /* VIDA 4K: the house gold, brightened from the dull
      #c9a227 into the #eccd60–#f2d675 luminous range */
   --accent-soft: #f2d675;
@@ -127,22 +132,30 @@ nav.main a:hover { color: var(--text); }
 .btn-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
 /* gbsuma band */
-.gbsuma-band { border: 1px solid var(--border); background: linear-gradient(160deg, var(--surface), var(--surface-2)); border-radius: var(--radius); padding: 26px; margin: 34px 0; box-shadow: 0 20px 46px rgba(0, 0, 0, 0.5); }
+.gbsuma-band { border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius); padding: 26px; margin: 34px 0; box-shadow: 0 20px 46px rgba(0, 0, 0, 0.5); }
+/* F.5: the diagonal surface→surface-2 gradient was the brown wash Coach
+   rejected ("esas madres opacas o con velo") — flat black glass now */
+.gbsuma-band .band-kicker { margin: 0 0 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: var(--accent-soft); }
 .gbsuma-band h2 { margin: 0 0 8px; font-size: 28px; }
 .gbsuma-band p { color: var(--dim); margin: 0; max-width: 720px; }
 
 /* nano technology band — the differentiator, right under the hero */
-.nano-band { border: 1px solid var(--accent); background: linear-gradient(165deg, #1d1508, var(--surface-2)); border-radius: var(--radius); padding: 30px 28px; margin: 6px 0 34px; box-shadow: 0 20px 46px rgba(0, 0, 0, 0.5); }
+.nano-band { border: 1px solid var(--accent); background: var(--surface); border-radius: var(--radius); padding: 30px 28px; margin: 6px 0 34px; box-shadow: 0 20px 46px rgba(0, 0, 0, 0.5); }
+/* F.5: same kill as the GB Suma band — the #1d1508 brown gradient is gone;
+   flat near-black with the gold border carrying the elegance */
 .nano-band .nano-kicker { margin: 0 0 6px; text-align: center; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--accent-soft); }
 .nano-band h2 { margin: 0 0 10px; text-align: center; font-size: 32px; color: #eccd60; }
 .nano-band .nano-intro { color: var(--text); text-align: center; margin: 0 auto 24px; max-width: 68ch; }
 .nano-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
-.nano-point { background: rgba(0, 0, 0, 0.16); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+.nano-point { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
 /* VIDA 4K: the nano-point veil went from rgba(0,0,0,0.35) to 0.16 — the
-   black layer over the band gradient was muting every point panel */
+   black layer over the band gradient was muting every point panel.
+   F.5: solid page-black now — a crisp inset panel, no translucency at all */
 .nano-point h3 { margin: 0 0 6px; font-size: 19px; color: #eccd60; }
 .nano-point p { margin: 0; color: var(--dim); font-size: 15px; }
-.nano-band .nano-warning { margin: 22px 0 0; padding: 14px 18px; border-left: 3px solid #eccd60; background: rgba(236, 205, 96, 0.1); color: var(--text); font-size: 15px; }
+.nano-band .nano-warning { margin: 22px 0 0; padding: 14px 18px; border-left: 3px solid #eccd60; background: #000000; color: var(--text); font-size: 15px; }
+/* F.5: the warning box was a translucent gold-brown block — now pure
+   black fill, gold left bar, near-white text. No brown block anywhere */
 @media (max-width: 640px) { .nano-band { padding: 24px 18px; } .nano-band h2 { font-size: 26px; } }
 
 /* sections */
@@ -261,7 +274,9 @@ form input[type="checkbox"] { width: 21px; height: 21px; accent-color: var(--acc
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 @media (max-width: 560px) { .two-col { grid-template-columns: 1fr; } }
 .error-box { background: #3a1420; border: 1px solid #7a2440; color: #ffd7e4; border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; font-size: 14px; }
-.ok-box { background: linear-gradient(160deg, #1c1507, #120e05); border: 1px solid var(--accent); color: var(--text); border-radius: 8px; padding: 13px 15px; margin-bottom: 14px; font-size: 15px; }
+.ok-box { background: var(--surface); border: 1px solid var(--accent); color: var(--text); border-radius: 8px; padding: 13px 15px; margin-bottom: 14px; font-size: 15px; }
+/* F.5: the ok-box carried the same brown gradient family (#1c1507→#120e05)
+   — flat black glass with its gold border now, like every other panel */
 /* ok-box restyled 2026-12-28: the old green panel broke the black-and-gold
    brand on the checkout capture Coach reviewed; same honest messages,
    now in the house palette. */
