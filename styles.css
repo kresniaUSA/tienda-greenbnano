@@ -6,15 +6,21 @@
 :root {
   color-scheme: dark;
   --bg: #0a0906;
-  --surface: #16130c;
-  --surface-2: #1f1a10;
-  --text: #f3ead3;
-  --dim: #b3a888;
-  --border: #3a3220;
-  --accent: #c9a227;
-  --accent-soft: #e8d48b;
+  --surface: #1e1912;
+  --surface-2: #2b2113;
+  --text: #fff8ea; /* VIDA 4K pass 2026-12-28 (§F.4): primary text is now
+     near-white warm — body copy is never again muted gold on black */
+  --dim: #e8d9ae; /* VIDA 4K: secondary text lifted from #c9ba94 to a bright
+     warm sand — measured 13.9:1 on --bg and ~12.9:1 on --surface, far
+     above the 7:1 floor this pass sets for secondary text */
+  --border: #5a4b28; /* VIDA 4K: panels/cards now separate from the black
+     with a real gold-brown edge instead of the old faint #3a3220 */
+  --accent: #eccd60; /* VIDA 4K: the house gold, brightened from the dull
+     #c9a227 into the #eccd60–#f2d675 luminous range */
+  --accent-soft: #f2d675;
   --on-accent: #141005;
-  --pink: #ff2e88;
+  --pink: #d81b74; /* deepened 2026-12-28: white badge text on the old
+     #ff2e88 was 3.5:1 — this tone reads 4.85:1 (WCAG AA) and stays vivid */
   --on-pink: #ffffff;
   --radius: 12px;
   --font-display: "Playfair Display", "Georgia", serif;
@@ -29,16 +35,18 @@ body {
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 16px;
-  line-height: 1.55;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 h1, h2, h3, .font-display { font-family: var(--font-display); }
+h1, h2 { text-wrap: balance; }
 img { max-width: 100%; display: block; }
 button, input, select, textarea { font: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 ::selection { background: var(--accent); color: var(--on-accent); }
 button, [role="button"], select, summary, input:not([type="checkbox"]) { min-height: 2rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .fade-in { animation: none; } }
 
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
@@ -51,18 +59,18 @@ header.site {
 .header-in { display: flex; align-items: center; gap: 18px; padding: 12px 20px; max-width: 1120px; margin: 0 auto; }
 .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--text); }
 .brand img { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
-.brand .brand-name { font-family: var(--font-display); font-size: 26px; letter-spacing: 0.04em; color: #d4af37; white-space: nowrap; }
-.brand .brand-tag { display: block; font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.18em; color: #d4af37; white-space: nowrap; }
+.brand .brand-name { font-family: var(--font-display); font-size: 26px; letter-spacing: 0.04em; color: #eccd60; white-space: nowrap; }
+.brand .brand-tag { display: block; font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.18em; color: #eccd60; white-space: nowrap; }
 nav.main { display: flex; gap: 18px; margin-left: auto; }
 nav.main a { color: var(--dim); text-decoration: none; font-size: 14px; letter-spacing: 0.04em; }
 nav.main a:hover { color: var(--text); }
 .header-actions { display: flex; align-items: center; gap: 10px; margin-left: 8px; flex-shrink: 0; }
 .lang-toggle { display: flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; flex-shrink: 0; }
-.lang-toggle button { display: inline-flex; align-items: center; gap: 6px; background: transparent; border: 0; color: var(--dim); padding: 4px 12px; font-size: 13px; min-height: 2rem; }
+.lang-toggle button { display: inline-flex; align-items: center; gap: 6px; background: transparent; border: 0; color: var(--dim); padding: 4px 12px; font-size: 13px; min-height: 36px; }
 .lang-toggle button .flag { font-size: 16px; line-height: 1; }
 .lang-toggle button.active { background: var(--accent); color: var(--on-accent); font-weight: 600; }
 .ref-code { color: var(--accent-soft); font-size: 22px; letter-spacing: 0.14em; }
-.save-line { margin-top: 14px; border: 1px solid var(--accent); border-radius: var(--radius); padding: 10px 12px; color: var(--accent-soft); font-size: 15px; }
+.save-line { margin-top: 14px; border: 1px solid var(--accent); border-radius: var(--radius); padding: 12px 14px; color: var(--accent-soft); font-size: 16px; }
 .save-line .link-btn { color: var(--accent-soft); font-weight: 700; text-decoration: underline; margin-left: 6px; }
 .save-line .save-punch { margin: 0 0 6px; font-weight: 700; font-size: 16px; line-height: 1.35; }
 .save-line .save-total { margin: 8px 0 0; font-weight: 700; }
@@ -81,7 +89,7 @@ nav.main a:hover { color: var(--text); }
   .brand { flex: 1 1 auto; min-width: 0; }
   .brand img { width: 64px; height: 64px; }
   .brand .brand-name { font-size: 22px; white-space: nowrap; }
-  .brand .brand-tag { font-size: 9.5px; letter-spacing: 0.14em; white-space: nowrap; }
+  .brand .brand-tag { font-size: 10px; letter-spacing: 0.14em; white-space: nowrap; }
   .header-actions { order: 3; flex: 1 1 100%; margin-left: 0; justify-content: space-between; }
 }
 
@@ -90,77 +98,112 @@ nav.main a:hover { color: var(--text); }
 .hero .slogan { color: var(--accent-soft); letter-spacing: 0.22em; font-size: 13px; margin: 0 0 10px; }
 .hero h1 { font-size: clamp(38px, 6vw, 58px); margin: 0 0 14px; font-weight: 600; }
 .hero p.sub { color: var(--dim); max-width: 640px; margin: 0 auto 26px; font-size: 17px; }
-.hero img.hero-img { width: min(680px, 100%); margin: 26px auto 0; border-radius: var(--radius); border: 1px solid var(--border); }
+.hero img.hero-img { width: min(680px, 100%); height: auto; margin: 26px auto 0; border-radius: var(--radius); border: 1px solid var(--border); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55); }
 .btn {
-  display: inline-block; background: var(--accent); color: var(--on-accent); border: 0;
-  padding: 12px 26px; border-radius: 999px; font-weight: 700; letter-spacing: 0.05em;
-  text-decoration: none; font-size: 15px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  /* Premium gold CTA (Coach defect fix 2026-12-28, §F.3): the old flat
+     --accent (#c9a227) read as dull olive, and the disabled opacity wash
+     below turned the Pay button into a lifeless mustard pill in the
+     checkout capture Coach rejected. Primary actions now carry a rich
+     metallic ramp — luminous top, true brand gold, deep base — with a
+     fine dark-gold edge, an inset top highlight and a soft gold glow,
+     so the buy action is the first thing the eye lands on. */
+  background: linear-gradient(180deg, #f7e08a 0%, #eccd60 30%, #d4af37 58%, #a87f1f 100%);
+  color: #1a1204; border: 1px solid #7c5c0e;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -2px 4px rgba(101, 72, 0, 0.35), 0 12px 30px rgba(212, 175, 55, 0.32), 0 3px 10px rgba(0, 0, 0, 0.5);
+  padding: 12px 28px; min-height: 52px; border-radius: 999px; font-weight: 700; letter-spacing: 0.05em;
+  text-decoration: none; font-size: 16px; transition: background 0.15s ease;
 }
-.btn:hover { background: var(--accent-soft); }
-.btn.ghost { background: transparent; color: var(--accent-soft); border: 1px solid var(--accent); }
-.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn:hover { background: linear-gradient(180deg, #fcefa4 0%, #f3d672 30%, #dec04a 58%, #bb9026 100%); }
+.btn:not(.ghost):active { background: linear-gradient(180deg, #eccd60 0%, #d4af37 45%, #a87f1f 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 2px 6px rgba(101, 72, 0, 0.45), 0 6px 16px rgba(212, 175, 55, 0.25), 0 2px 6px rgba(0, 0, 0, 0.5); }
+.btn:focus-visible { outline: 2px solid #f2d675; outline-offset: 3px; }
+.btn.ghost { background: transparent; color: var(--accent-soft); border: 1px solid var(--accent); box-shadow: none; }
+/* Disabled keeps the FULL premium presentation (Coach defect fix
+   2026-12-28): the payments-off preview state and the brief processing
+   state must never wash the hero button out again — functionality is
+   disabled, the look is not. */
+.btn:disabled { opacity: 1; cursor: not-allowed; }
+.btn:disabled:hover { transform: none; }
 .btn-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
 /* gbsuma band */
-.gbsuma-band { border: 1px solid var(--border); background: linear-gradient(160deg, var(--surface), var(--surface-2)); border-radius: var(--radius); padding: 26px; margin: 34px 0; }
+.gbsuma-band { border: 1px solid var(--border); background: linear-gradient(160deg, var(--surface), var(--surface-2)); border-radius: var(--radius); padding: 26px; margin: 34px 0; box-shadow: 0 20px 46px rgba(0, 0, 0, 0.5); }
 .gbsuma-band h2 { margin: 0 0 8px; font-size: 28px; }
 .gbsuma-band p { color: var(--dim); margin: 0; max-width: 720px; }
 
 /* nano technology band — the differentiator, right under the hero */
-.nano-band { border: 1px solid var(--accent); background: linear-gradient(165deg, #171106, var(--surface-2)); border-radius: var(--radius); padding: 30px 28px; margin: 6px 0 34px; }
+.nano-band { border: 1px solid var(--accent); background: linear-gradient(165deg, #1d1508, var(--surface-2)); border-radius: var(--radius); padding: 30px 28px; margin: 6px 0 34px; box-shadow: 0 20px 46px rgba(0, 0, 0, 0.5); }
 .nano-band .nano-kicker { margin: 0 0 6px; text-align: center; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--accent-soft); }
-.nano-band h2 { margin: 0 0 10px; text-align: center; font-size: 32px; color: #d4af37; }
-.nano-band .nano-intro { color: var(--text); text-align: center; margin: 0 auto 24px; max-width: 780px; }
+.nano-band h2 { margin: 0 0 10px; text-align: center; font-size: 32px; color: #eccd60; }
+.nano-band .nano-intro { color: var(--text); text-align: center; margin: 0 auto 24px; max-width: 68ch; }
 .nano-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
-.nano-point { background: rgba(0, 0, 0, 0.35); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
-.nano-point h3 { margin: 0 0 6px; font-size: 19px; color: #d4af37; }
+.nano-point { background: rgba(0, 0, 0, 0.16); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+/* VIDA 4K: the nano-point veil went from rgba(0,0,0,0.35) to 0.16 — the
+   black layer over the band gradient was muting every point panel */
+.nano-point h3 { margin: 0 0 6px; font-size: 19px; color: #eccd60; }
 .nano-point p { margin: 0; color: var(--dim); font-size: 15px; }
-.nano-band .nano-warning { margin: 22px 0 0; padding: 14px 18px; border-left: 3px solid #d4af37; background: rgba(212, 175, 55, 0.07); color: var(--text); font-size: 15px; }
+.nano-band .nano-warning { margin: 22px 0 0; padding: 14px 18px; border-left: 3px solid #eccd60; background: rgba(236, 205, 96, 0.1); color: var(--text); font-size: 15px; }
 @media (max-width: 640px) { .nano-band { padding: 24px 18px; } .nano-band h2 { font-size: 26px; } }
 
 /* sections */
 section.block { padding: 34px 0; }
 section.block h2.title { font-size: 34px; margin: 0 0 6px; text-align: center; }
-section.block p.subtitle { color: var(--dim); text-align: center; margin: 0 auto 26px; max-width: 640px; }
+section.block p.subtitle { color: var(--dim); text-align: center; margin: 0 auto 26px; max-width: 640px; font-size: 17px; }
 
 /* product grid */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
-.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 16px 38px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(246, 225, 154, 0.05); }
+/* VIDA 4K: cards and panels carry a real shadow + a whisper of top light
+   so they lift off the black as rich objects, not murky rectangles */
+@media (hover: hover) { .card { transition: transform 0.18s ease, border-color 0.18s ease; } .card:hover { transform: translateY(-3px); border-color: var(--accent); } }
 .card .card-body { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
 .card h3 { margin: 0; font-size: 21px; }
-.card .hook { color: var(--dim); font-size: 14px; margin: 0; flex: 1; }
-.card .price { color: var(--accent-soft); font-size: 19px; font-weight: 600; margin: 0; }
+.card .hook { color: var(--dim); font-size: 15px; margin: 0; flex: 1; }
+.card .price { color: var(--accent-soft); font-size: 20px; font-weight: 700; margin: 0; }
 .card .card-actions { display: flex; gap: 8px; }
-.card .card-actions .btn { flex: 1; text-align: center; padding: 10px 8px; font-size: 14px; }
+.card .card-actions .btn { flex: 1; text-align: center; padding: 10px 8px; font-size: 14px; min-height: 48px; }
 
 /* carousel */
 .carousel { position: relative; background: #0b0b0b; aspect-ratio: 1 / 1; overflow: hidden; }
-.carousel img.slide { width: 100%; height: 100%; object-fit: contain; }
+.carousel img.slide { width: 100%; height: 100%; object-fit: contain; transform: scale(var(--pz, 1)); transform-origin: var(--po, 50% 50%); }
+/* VIDA 4K (§F.4): the real product photos are mastered with the bottle
+   centred in a wide black canvas (measured: content fills only 26–44%
+   of the width on the single-bottle shots). app.js sets a measured
+   per-photo --pz zoom + --po origin on the PHOTO slide only, so the
+   bottle fills its frame and reads alive; protocol slides stay at 1.
+   The photo file itself is never cropped or altered. */
 .carousel .nav {
   position: absolute; top: 50%; transform: translateY(-50%);
   background: rgba(10, 9, 6, 0.72); color: var(--accent-soft); border: 1px solid var(--border);
-  width: 34px; height: 34px; border-radius: 50%; font-size: 18px; line-height: 1;
+  width: 40px; height: 40px; border-radius: 50%; font-size: 20px; line-height: 1;
   display: flex; align-items: center; justify-content: center;
 }
 .carousel .nav.prev { left: 8px; } .carousel .nav.next { right: 8px; }
 .carousel .dots { position: absolute; bottom: 8px; left: 0; right: 0; display: flex; gap: 6px; justify-content: center; }
-.carousel .dots span { width: 8px; height: 8px; border-radius: 50%; background: rgba(243, 234, 211, 0.35); }
+.carousel .dots span { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 248, 234, 0.5); }
 .carousel .dots span.on { background: var(--accent); }
 .carousel .slide-label {
   position: absolute; top: 8px; left: 8px; background: rgba(10, 9, 6, 0.78); color: var(--accent-soft);
   font-size: 11px; letter-spacing: 0.08em; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border);
 }
-@keyframes gb-fade-in { from { opacity: 0.25; } to { opacity: 1; } }
+@keyframes gb-fade-in { from { opacity: 0.65; } to { opacity: 1; } }
+/* VIDA 4K: the slide fade used to dip to 0.25 opacity on every change —
+   a visible dimming layer; it now dips only to 0.65 */
 .fade-in { animation: gb-fade-in 0.35s ease both; }
 @media (prefers-reduced-motion: reduce) { .fade-in { animation: none; } }
 
 /* about / tech */
 .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
-.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: 0 16px 38px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(246, 225, 154, 0.05); }
 .panel h3 { margin: 0 0 8px; font-size: 22px; }
 .panel p { color: var(--dim); margin: 0; }
 .panel ul { color: var(--dim); margin: 8px 0 0; padding-left: 18px; }
-.wide-img { width: 100%; border-radius: var(--radius); border: 1px solid var(--border); margin-top: 18px; }
+.wide-img { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--border); margin-top: 18px; }
+/* height:auto above is load-bearing (defect fix 2026-12-28): without it,
+   the width/height attributes were used as fixed pixel dimensions while
+   CSS width:100% shrank the box — the four-bottle lineup rendered at
+   1080x1500 instead of its true 2400x1500 ratio (vertically stretched,
+   flagged by Coach). Same pattern as .hero-img, which always had it. */
 
 /* overlays: modal + drawer */
 .overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.66); z-index: 60; display: flex; align-items: flex-end; justify-content: center; }
@@ -171,41 +214,91 @@ section.block p.subtitle { color: var(--dim); text-align: center; margin: 0 auto
 .sheet .dose { color: var(--accent-soft); margin: 0 0 10px; font-size: 14px; letter-spacing: 0.03em; }
 .sheet .desc { color: var(--dim); }
 .sheet ul { color: var(--dim); padding-left: 18px; }
-.sheet .consult { color: var(--dim); font-size: 13px; font-style: italic; }
+.sheet .consult { color: var(--dim); font-size: 14px; font-style: italic; }
 .close-x { position: sticky; top: 0; float: right; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); width: 36px; height: 36px; border-radius: 50%; font-size: 17px; }
 .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 94vw); background: var(--surface); border-left: 1px solid var(--border); z-index: 61; padding: 20px; overflow-y: auto; }
 .drawer h3 { margin: 0 0 14px; font-size: 24px; }
 .line { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
-.line img { width: 62px; height: 62px; object-fit: contain; background: #0b0b0b; border-radius: 8px; }
-.line .grow { flex: 1; }
+.line img { width: 62px; height: 62px; object-fit: contain; background: #0b0b0b; border-radius: 8px; flex-shrink: 0; }
+.line .grow { flex: 1; min-width: 0; }
+.line .grow p { overflow-wrap: break-word; }
+.line > p { flex-shrink: 0; }
 .line .grow p { margin: 0; }
 .qty-ctrl { display: inline-flex; align-items: center; gap: 8px; }
-.qty-ctrl button { width: 30px; height: 30px; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
-.link-btn { background: none; border: 0; color: var(--accent-soft); text-decoration: underline; padding: 0; min-height: 0; }
+.qty-ctrl button { width: 36px; height: 36px; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); font-size: 17px; }
+.link-btn { background: none; border: 0; color: var(--accent-soft); text-decoration: underline; padding: 6px 2px; min-height: 0; }
 .totals { margin-top: 16px; display: grid; gap: 6px; }
-.totals .row { display: flex; justify-content: space-between; color: var(--dim); }
-.totals .row.grand { color: var(--text); font-weight: 700; font-size: 18px; border-top: 1px solid var(--border); padding-top: 10px; }
-.note { color: var(--dim); font-size: 13px; }
+.totals .row { display: flex; justify-content: space-between; gap: 14px; color: var(--dim); font-size: 16px; }
+.totals .row > span:first-child { min-width: 0; overflow-wrap: break-word; }
+.totals .row > span:last-child { flex-shrink: 0; }
+.totals .row.grand { color: var(--text); font-weight: 700; font-size: 20px; border-top: 1px solid var(--border); padding-top: 10px; }
+.note { color: var(--dim); font-size: 15px; }
 
 /* forms / checkout */
 form .field { margin-bottom: 14px; }
-form label { display: block; font-size: 13px; letter-spacing: 0.05em; color: var(--dim); margin-bottom: 5px; }
+form label { display: block; font-size: 15px; font-weight: 600; letter-spacing: 0.02em; color: #fdf3d0; margin-bottom: 6px; }
+/* Coach's decision (2026-12-28 clarity pass): the writing fields are
+   LIGHT — warm cream white with dark text — so anyone can see at a
+   glance where to type. The old dark-brown-on-black fields were
+   nearly invisible on the checkout photo he reviewed. */
 form input[type="text"], form input[type="email"], form input[type="tel"] {
-  width: 100%; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px;
-  color: var(--text); padding: 10px 12px;
+  width: 100%; background: #fffdf4; border: 1.5px solid #c9a227; border-radius: 10px;
+  color: #17130a; padding: 12px 14px; min-height: 50px; font-size: 16px;
+  caret-color: #8a6d1f;
 }
-form input[type="checkbox"] { width: 19px; height: 19px; accent-color: var(--accent); }
+form input[type="text"]::placeholder, form input[type="email"]::placeholder, form input[type="tel"]::placeholder {
+  color: #7a6f57; opacity: 1;
+}
+form input[type="text"]:focus, form input[type="email"]:focus, form input[type="tel"]:focus {
+  outline: none; background: #ffffff; border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(236, 205, 96, 0.5);
+}
+form input[type="checkbox"] { width: 21px; height: 21px; accent-color: var(--accent); flex-shrink: 0; margin-top: 2px; }
 .check-row { display: flex; gap: 10px; align-items: flex-start; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 14px; }
 .check-row .grow { flex: 1; }
-.check-row p { margin: 2px 0 0; color: var(--dim); font-size: 14px; }
-.check-row strong { font-size: 15px; }
+.check-row p { margin: 2px 0 0; color: var(--dim); font-size: 15px; }
+.check-row strong { font-size: 16px; }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 @media (max-width: 560px) { .two-col { grid-template-columns: 1fr; } }
 .error-box { background: #3a1420; border: 1px solid #7a2440; color: #ffd7e4; border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; font-size: 14px; }
-.ok-box { background: #14301c; border: 1px solid #2c6e40; color: #d9f5e1; border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; font-size: 14px; }
+.ok-box { background: linear-gradient(160deg, #1c1507, #120e05); border: 1px solid var(--accent); color: var(--text); border-radius: 8px; padding: 13px 15px; margin-bottom: 14px; font-size: 15px; }
+/* ok-box restyled 2026-12-28: the old green panel broke the black-and-gold
+   brand on the checkout capture Coach reviewed; same honest messages,
+   now in the house palette. */
 #payment-element { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; }
-.checkout-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 22px; align-items: start; }
-@media (max-width: 860px) { .checkout-grid { grid-template-columns: 1fr; } }
+.checkout-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 22px; align-items: start; }
+.checkout-grid > * { min-width: 0; }
+/* the Pay button is the protagonist of the checkout (Coach clarity pass
+   2026-12-28): full width, full brand gold, unmistakable. Its preview
+   behaviour is unchanged — payments still activate at launch.
+   Premium ramp (Coach defect fix 2026-12-28, §F.3): the old two-stop
+   gradient (#e8d48b → #c9a227) sat under the disabled opacity wash and
+   rendered as a washed-out olive pill — (132,121,79) → (115,93,24)
+   once blended over the page black. Now the deepest, richest version
+   of the house gold, 60px tall, extrabold dark label (contrast 5.0:1
+   even against the darkest stop, 9.3:1 at mid-gold), and an explicit
+   :disabled rule so the preview state can NEVER dull it again. */
+#pay-btn {
+  width: 100%; min-height: 60px; margin-top: 6px;
+  font-size: 20px; font-weight: 800; letter-spacing: 0.06em;
+  background: linear-gradient(180deg, #f7e08a 0%, #eccd60 30%, #d4af37 58%, #a87f1f 100%);
+  color: #1a1204; border: 1px solid #7c5c0e;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -2px 4px rgba(101, 72, 0, 0.35), 0 16px 38px rgba(212, 175, 55, 0.38), 0 3px 10px rgba(0, 0, 0, 0.5);
+}
+#pay-btn:hover { background: linear-gradient(180deg, #fcefa4 0%, #f3d672 30%, #dec04a 58%, #bb9026 100%); }
+#pay-btn:active { background: linear-gradient(180deg, #eccd60 0%, #d4af37 45%, #a87f1f 100%); }
+#pay-btn:disabled {
+  opacity: 1; cursor: not-allowed;
+  background: linear-gradient(180deg, #f7e08a 0%, #eccd60 30%, #d4af37 58%, #a87f1f 100%);
+  color: #1a1204;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -2px 4px rgba(101, 72, 0, 0.35), 0 16px 38px rgba(212, 175, 55, 0.38), 0 3px 10px rgba(0, 0, 0, 0.5);
+}
+@media (min-width: 861px) { .checkout-grid aside .panel { position: sticky; top: 96px; } }
+@media (max-width: 860px) { .checkout-grid { grid-template-columns: 1fr; } .checkout-grid aside { order: -1; } }
+/* GB Suma balance in checkout: a gold chip the customer can read at a
+   glance — points and what they become, never a dollar figure. */
+#points-status { background: var(--surface-2); border: 1px solid var(--accent); border-radius: var(--radius); padding: 11px 14px; color: var(--text); font-size: 16px; font-weight: 600; }
+#points-progress { color: var(--accent-soft); font-size: 15px; }
 
 /* done / account */
 .done-hero { text-align: center; padding: 48px 0 10px; }
@@ -217,3 +310,105 @@ form input[type="checkbox"] { width: 19px; height: 19px; accent-color: var(--acc
 footer.site { border-top: 1px solid var(--border); margin-top: 40px; padding: 26px 0 40px; text-align: center; color: var(--dim); }
 footer.site .slogan { color: var(--accent-soft); letter-spacing: 0.2em; font-size: 12px; }
 footer.site img { width: 54px; height: 54px; border-radius: 50%; margin: 0 auto 10px; object-fit: cover; }
+
+/* ================================================================
+   ELEVATION PASS — 2026-12-28 (Coach's permanent store standard:
+   most advanced technology, most modern design, everything clear
+   and legible "en 4K"). Layered over the approved base above;
+   no rule, price or copy above this line was changed by it.
+   Techniques benchmarked from the premium longevity tier (AG1's
+   scrolling highlights ticker; Timeline/Lancôme-style oversized
+   type, vast negative space and quiet motion) translated into
+   GreenBnano black & gold.
+   ================================================================ */
+
+/* gold highlights ticker (AG1 pattern, brand phrases only) */
+.ticker { overflow: hidden; background: linear-gradient(90deg, #1d1508, #32230c, #1d1508); border-bottom: 1px solid var(--border); }
+.ticker-track { display: inline-flex; align-items: center; gap: 26px; white-space: nowrap; padding: 7px 0; animation: gb-ticker 46s linear infinite; will-change: transform; }
+.ticker-track span { font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--accent-soft); }
+.ticker-track i { font-style: normal; font-size: 8px; color: var(--accent); }
+@keyframes gb-ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* "4K" type scale: bigger, crisper, calmer */
+body { text-rendering: optimizeLegibility; }
+.hero { padding: 84px 0 44px; }
+.hero .slogan { font-size: 14px; letter-spacing: 0.3em; }
+.hero h1 { font-size: clamp(46px, 7.2vw, 74px); line-height: 1.06; letter-spacing: 0.005em; }
+.hero p.sub { font-size: 19px; line-height: 1.65; max-width: 680px; }
+.hero img.hero-img { width: min(760px, 100%); border-radius: 16px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(236, 205, 96, 0.18); }
+section.block { padding: 52px 0; }
+section.block h2.title { font-size: clamp(34px, 4.6vw, 44px); letter-spacing: 0.01em; }
+section.block p.subtitle { font-size: 18px; }
+.gbsuma-band { padding: 38px 40px; }
+.gbsuma-band h2 { font-size: 34px; }
+.gbsuma-band p { font-size: 17px; line-height: 1.7; }
+.nano-band { padding: 44px 40px; }
+.nano-band h2 { font-size: clamp(30px, 4vw, 38px); }
+.nano-point h3 { font-size: 20px; }
+.nano-point p { font-size: 15.5px; line-height: 1.65; }
+.card h3 { font-size: 22px; }
+.card .price { font-size: 22px; }
+.panel h3 { font-size: 23px; }
+.done-hero h1 { font-size: clamp(38px, 5.4vw, 50px); }
+@media (max-width: 640px) {
+  .hero { padding: 56px 0 34px; }
+  .gbsuma-band, .nano-band { padding: 28px 20px; }
+  section.block { padding: 40px 0; }
+}
+
+/* luxury rhythm: hairline gold gradient under section titles */
+section.block h2.title::after, .gbsuma-band h2::after {
+  content: ""; display: block; width: 64px; height: 2px; margin: 14px auto 0;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+.gbsuma-band h2::after { margin-left: 0; }
+
+/* header condenses with a soft shadow once the page moves */
+header.site { transition: box-shadow 0.25s ease; }
+header.site.scrolled { box-shadow: 0 12px 34px rgba(0, 0, 0, 0.5); }
+nav.main a { position: relative; padding: 4px 0; transition: color 0.18s ease; }
+nav.main a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 0; height: 1px; background: var(--accent); transition: right 0.22s ease; }
+nav.main a:hover::after { right: 0; }
+
+/* buttons: quiet sheen sweep on hover */
+.btn { position: relative; overflow: hidden; transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease; }
+.btn:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), inset 0 -2px 4px rgba(101, 72, 0, 0.3), 0 16px 36px rgba(212, 175, 55, 0.4), 0 3px 10px rgba(0, 0, 0, 0.5); }
+.btn:not(.ghost):active { transform: translateY(1px); }
+.btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%); transform: translateX(-120%); transition: transform 0.55s ease; pointer-events: none; }
+.btn:hover::after { transform: translateX(120%); }
+.btn.ghost:hover { box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35); }
+
+/* cards: deeper lift, photo breathes, gold edge warms */
+@media (hover: hover) {
+  .card { transition: transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease; }
+  .card:hover { transform: translateY(-6px); border-color: rgba(236, 205, 96, 0.85); box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5); }
+  .card .carousel img.slide { transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1); }
+  .card:hover .carousel img.slide { transform: scale(calc(var(--pz, 1) * 1.045)); }
+  .panel, .nano-point { transition: border-color 0.25s ease; }
+  .panel:hover, .nano-point:hover { border-color: rgba(236, 205, 96, 0.65); }
+}
+
+/* overlays arrive like luxury software: fade + rise / slide */
+@keyframes gb-overlay-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes gb-sheet-in { from { opacity: 0; transform: translateY(22px) scale(0.985); } to { opacity: 1; transform: none; } }
+@keyframes gb-drawer-in { from { transform: translateX(48px); opacity: 0.4; } to { transform: none; opacity: 1; } }
+.overlay:not(.hidden) { animation: gb-overlay-in 0.22s ease both; }
+.overlay:not(.hidden) .sheet { animation: gb-sheet-in 0.32s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+.drawer:not(.hidden) { animation: gb-drawer-in 0.3s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+
+/* reveal on scroll — only when JS is alive (class set by app.js),
+   so no-JS visitors always see everything */
+.gb-js .reveal { opacity: 0; transform: translateY(26px); }
+.gb-js .reveal.in { opacity: 1; transform: none; transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; }
+  .btn::after { display: none; }
+  .btn:hover { transform: none; }
+  .btn:not(.ghost):active { transform: none; }
+  .card:hover { transform: none; }
+  .card:hover .carousel img.slide { transform: scale(var(--pz, 1)); }
+  .overlay:not(.hidden), .overlay:not(.hidden) .sheet, .drawer:not(.hidden) { animation: none; }
+  .gb-js .reveal { opacity: 1; transform: none; }
+  .gb-js .reveal.in { transition: none; }
+}

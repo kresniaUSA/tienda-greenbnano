@@ -1,7 +1,7 @@
 'use strict';
 /* GreenBnano store — front-end logic.
  * Prices shown here are a MIRROR for display; the server re-prices
- * every cart at checkout and the GB Suma engine settles all points.
+ * every cart at checkout and the GB Suma engine settles all Soles.
  * A purchase becomes an order ONLY through the Stripe webhook — this
  * page never declares an order on its own. */
 
@@ -31,28 +31,30 @@ const T = {
     payLaunchNote: 'El pago en línea se activa el día del lanzamiento de la tienda. Todo lo demás ya está listo: explora la colección y arma tu ritual.',
     gbsumaTitle: 'GB Suma — en esta compra',
     accessCodeLabel: 'Tu código personal GB Suma (está en tu correo de bienvenida)',
-    yourBalance: 'Tu saldo GB Suma', pointsWord: 'puntos', pointsValueNote: '1,000 puntos = $1',
-    balanceLine: (pts, val) => 'Tu saldo: ' + pts + ' puntos (' + val + ')',
-    applyPoints: 'Aplicar mis puntos en esta compra', pointsDiscount: 'Descuento con puntos',
-    pointsBelowNote: 'Tus puntos se activan como descuento al llegar a $50 en puntos: sigue sumando con cada compra y conviértelos en productos gratis.',
-    pointsBelowMin: 'Tus puntos se pueden aplicar como descuento al llegar a $50 en puntos.',
+    yourBalance: 'Tu saldo GB Suma', pointsWord: 'Soles',
+    balanceLine: (pts) => 'Tu saldo: ' + pts + ' Soles',
+    pointsReadyNote: 'Ya puedes aplicar tus Soles en esta compra y convertirlos en productos gratis.',
+    pointsToGo: (n) => 'Te faltan ' + n + ' Soles para tu próximo producto gratis: sigue sumando con cada compra y conviértelos en productos gratis.',
+    applyPoints: 'Aplicar mis Soles en esta compra', pointsDiscount: 'Recompensa GB Suma aplicada',
+    pointsBelowNote: 'Tus Soles se activan al llegar a 50,000 Soles: sigue sumando con cada compra y conviértelos en productos gratis.',
+    pointsBelowMin: 'Tus Soles se convierten en productos gratis al llegar a 50,000 Soles.',
     recognizedNote: (name) => '¡Hola de nuevo' + (name ? ', ' + name : '') + '! Te reconocimos: tus datos ya están listos. Solo completa lo que falte.',
-    youEarn: 'Con esta compra sumas', autoShip: 'Auto-envío mensual — ahorra más y suma más',
-    autoShipNote: 'Ahorra más y suma más con el autoenvío: tu ritual llega cada mes, el mismo día de tu primera compra, sin que tengas que pedirlo, y sumas más puntos en cada envío para convertirlos en productos gratis. Puedes cancelarlo cuando quieras.',
+    youEarn: 'Con esta compra sumas', autoShip: 'Auto-envío mensual — suma más en cada envío',
+    autoShipNote: 'Suma más con el autoenvío: tu ritual llega cada mes, el mismo día de tu primera compra, sin que tengas que pedirlo, y sumas más Soles en cada envío para convertirlos en productos gratis. Puedes cancelarlo cuando quieras.',
     youEarnAuto: 'Con auto-envío sumas',
-    autoshipPunch: 'En autoenvío, todo se acelera: sumas casi el doble de puntos en cada compra — doble suma, doble ahorro.',
-    autoshipSaveLine: (val) => 'Con autoenvío sumas ' + val + ' más en puntos en esta compra',
-    autoshipSaveOn: (val) => 'Autoenvío activado: en esta compra sumas ' + val + ' más en puntos',
+    autoshipPunch: 'En autoenvío, todo se acelera: sumas casi el doble de Soles en cada compra — el doble de recompensas, el doble de productos gratis.',
+    autoshipSaveLine: (pts) => 'Con autoenvío sumas ' + pts + ' Soles más en esta compra',
+    autoshipSaveOn: (pts) => 'Autoenvío activado: en esta compra sumas ' + pts + ' Soles más',
     autoshipActivate: 'Actívalo aquí',
     orderSummary: 'Resumen de tu orden',
     formError: 'Revisa tu nombre, tu correo y tu dirección.',
     invalidCode: 'Ese código GB Suma no coincide con tu correo. Revísalo en tu correo de bienvenida e inténtalo de nuevo.',
-    noPoints: 'No tienes puntos disponibles para aplicar en esta compra.',
+    noPoints: 'No tienes Soles disponibles para aplicar en esta compra.',
     motorDown: 'No pudimos consultar tu saldo GB Suma en este momento. Inténtalo de nuevo en unos minutos.',
     payError: 'El pago no se completó. Revisa los datos de tu tarjeta e inténtalo de nuevo.',
     orderDone: '¡Gracias por tu compra!', orderFolio: 'Folio de tu orden', emailSentTo: 'Te enviamos la confirmación a',
-    doneNote: 'Tu pago quedó confirmado con Stripe. En unos momentos recibirás tu correo de confirmación con el detalle de tu orden y tus puntos GB Suma.',
-    newBalance: 'Tu nuevo saldo GB Suma', autoShipOn: 'Auto-envío mensual activado: tu próximo ritual llega en un mes y sumaste puntos extra.',
+    doneNote: 'Tu pago quedó confirmado con Stripe. En unos momentos recibirás tu correo de confirmación con el detalle de tu orden y tus Soles GB Suma.',
+    newBalance: 'Tu nuevo saldo GB Suma', donePointsReady: 'Ya puedes convertir tus Soles en productos gratis en tu próxima compra.', autoShipOn: 'Auto-envío mensual activado: tu próximo ritual llega en un mes y sumaste Soles extra.',
     backToShop: 'Volver a la tienda', rights: 'Todos los derechos reservados.',
     whoTitle: 'Quiénes somos', whoBody: 'Somos GreenBnano, una compañía de tecnología de longevidad. Unimos ciencia de vanguardia con lo mejor de la naturaleza para crear fórmulas que pueden apoyar tu bienestar desde la raíz: tus células.',
     whatTitle: 'Qué hacemos', whatBody: 'Creamos gotas, cápsulas y cuidado para la piel con nanotecnología epigenética, pensados para acompañar tu energía, tu enfoque y tu vitalidad todos los días. Estándar de lujo, sin excepción: ingredientes seleccionados y una presentación a la altura de lo que llevas dentro.',
@@ -71,9 +73,9 @@ const T = {
     aboutTitle: 'Sobre GreenBnano', aboutHeadline: 'Somos algo más que suplementos.',
     accountTitle: 'Mi cuenta GB Suma',
     accountExplain: 'Consulta tu saldo con tu correo y tu código personal GB Suma (llegó en tu correo de bienvenida).',
-    seeBalance: 'Ver mi saldo', accountBalance: 'Tu saldo de puntos', pointsValue: 'Valor en productos', spinsWord: 'Giros de ruleta',
-    accountApplyNote: 'Aplica tus puntos como descuento en tu próxima compra, aquí mismo en la tienda.',
-    accountApplyProgress: 'Al llegar a $50 en puntos podrás aplicarlos como descuento en tu próxima compra, aquí mismo en la tienda.',
+    seeBalance: 'Ver mi saldo', accountBalance: 'Tu saldo de Soles', pointsValue: 'Hacia tu próximo producto gratis', pointsReached: '¡Ya te alcanza!', spinsWord: 'Giros de ruleta',
+    accountApplyNote: 'Ya puedes convertir tus Soles en productos gratis en tu próxima compra — alcanzan, por ejemplo, para un Serum completo.',
+    accountApplyProgress: 'Al llegar a 50,000 Soles podrás convertirlos en productos gratis en tu próxima compra, aquí mismo en la tienda.',
     accountAutoShip: 'Tu auto-envío mensual',
     accountManageNote: 'Tu auto-envío y el detalle completo de tu cuenta viven en tu página GB Suma:',
     goSuma: 'Ir a GB Suma',
@@ -81,7 +83,7 @@ const T = {
     referralExplain: 'Comparte tu link o tu código con tus seres queridos. Cuando compren en la tienda contigo, tú sumas recompensas en tu cuenta GB Suma.',
     referralLinkLabel: 'Tu link personal', referralCodeLabel: 'Tu código personal', copyCode: 'Copiar', copiedCode: '¡Copiado!',
     pushTitle: 'Avisos en tu teléfono',
-    pushExplain: 'Activa las notificaciones para saber cuándo tu pedido va en camino y seguir tus puntos GB Suma.',
+    pushExplain: 'Activa las notificaciones para saber cuándo tu pedido va en camino y seguir tus Soles GB Suma.',
     pushIosNote: 'En iPhone: primero instala la tienda en tu pantalla de inicio (Compartir → Agregar a pantalla de inicio) y ábrela desde ahí para poder activar los avisos.',
     pushBtn: 'Activar notificaciones', pushDone: 'Notificaciones activadas. ¡Gracias!',
     installApp: 'Instalar la app de la tienda',
@@ -107,28 +109,30 @@ const T = {
     payLaunchNote: 'Online payment goes live on the store\u2019s launch day. Everything else is ready: browse the collection and build your ritual.',
     gbsumaTitle: 'GB Suma — in this order',
     accessCodeLabel: 'Your personal GB Suma code (it is in your welcome email)',
-    yourBalance: 'Your GB Suma balance', pointsWord: 'points', pointsValueNote: '1,000 points = $1',
-    balanceLine: (pts, val) => 'Your balance: ' + pts + ' points (' + val + ')',
-    applyPoints: 'Apply my points to this order', pointsDiscount: 'Points discount',
-    pointsBelowNote: 'Your points unlock as a discount once you reach $50 in points: keep earning with every order and turn them into free products.',
-    pointsBelowMin: 'Your points can be applied as a discount once you reach $50 in points.',
+    yourBalance: 'Your GB Suma balance', pointsWord: 'Soles',
+    balanceLine: (pts) => 'Your balance: ' + pts + ' Soles',
+    pointsReadyNote: 'You can apply your Soles to this order and turn them into free products.',
+    pointsToGo: (n) => 'You are ' + n + ' Soles away from your next free product: keep earning with every order and turn them into free products.',
+    applyPoints: 'Apply my Soles to this order', pointsDiscount: 'GB Suma reward applied',
+    pointsBelowNote: 'Your Soles unlock once you reach 50,000 Soles: keep earning with every order and turn them into free products.',
+    pointsBelowMin: 'Your Soles turn into free products once you reach 50,000 Soles.',
     recognizedNote: (name) => 'Welcome back' + (name ? ', ' + name : '') + '! We recognized you: your details are already filled in. Just complete anything that is missing.',
-    youEarn: 'With this order you earn', autoShip: 'Monthly auto-ship — save more and earn more',
-    autoShipNote: 'Save more and earn more with auto-ship: your ritual arrives every month, on the same day as your first purchase, without reordering, and you earn more points on every shipment to turn into free products. You can cancel whenever you want.',
+    youEarn: 'With this order you earn', autoShip: 'Monthly auto-ship — earn more with every shipment',
+    autoShipNote: 'Earn more with auto-ship: your ritual arrives every month, on the same day as your first purchase, without reordering, and you earn more Soles on every shipment to turn into free products. You can cancel whenever you want.',
     youEarnAuto: 'With auto-ship you earn',
-    autoshipPunch: 'With auto-ship, everything speeds up: you earn almost double the points on every order — double the earning, double the saving.',
-    autoshipSaveLine: (val) => 'With auto-ship you earn ' + val + ' more in points on this order',
-    autoshipSaveOn: (val) => 'Auto-ship is on: on this order you earn ' + val + ' more in points',
+    autoshipPunch: 'With auto-ship, everything speeds up: you earn almost double the Soles on every order — double the rewards, double the free products.',
+    autoshipSaveLine: (pts) => 'With auto-ship you earn ' + pts + ' more Soles on this order',
+    autoshipSaveOn: (pts) => 'Auto-ship is on: on this order you earn ' + pts + ' more Soles',
     autoshipActivate: 'Turn it on here',
     orderSummary: 'Your order summary',
     formError: 'Please check your name, email and address.',
     invalidCode: 'That GB Suma code does not match your email. Check your welcome email and try again.',
-    noPoints: 'You have no points available to apply to this order.',
+    noPoints: 'You have no Soles available to apply to this order.',
     motorDown: 'We could not check your GB Suma balance right now. Please try again in a few minutes.',
     payError: 'The payment did not go through. Check your card details and try again.',
     orderDone: 'Thank you for your order!', orderFolio: 'Your order number', emailSentTo: 'We sent the confirmation to',
-    doneNote: 'Your payment is confirmed with Stripe. Your confirmation email with your order details and your GB Suma points will arrive in a few moments.',
-    newBalance: 'Your new GB Suma balance', autoShipOn: 'Monthly auto-ship is on: your next ritual arrives in a month and you earned extra points.',
+    doneNote: 'Your payment is confirmed with Stripe. Your confirmation email with your order details and your GB Suma Soles will arrive in a few moments.',
+    newBalance: 'Your new GB Suma balance', donePointsReady: 'You can turn your Soles into free products on your next order.', autoShipOn: 'Monthly auto-ship is on: your next ritual arrives in a month and you earned extra Soles.',
     backToShop: 'Back to the store', rights: 'All rights reserved.',
     whoTitle: 'Who we are', whoBody: 'We are GreenBnano, a longevity technology company. We bring cutting-edge science together with the best of nature to create formulas that may support your wellbeing from the root: your cells.',
     whatTitle: 'What we do', whatBody: 'We create drops, capsules and skin care with epigenetic nanotechnology, made to accompany your energy, your focus and your vitality every day. A luxury standard, no exceptions: selected ingredients and a presentation worthy of what you carry inside.',
@@ -147,9 +151,9 @@ const T = {
     aboutTitle: 'About GreenBnano', aboutHeadline: 'We are more than supplements.',
     accountTitle: 'My GB Suma account',
     accountExplain: 'Check your balance with your email and your personal GB Suma code (it arrived in your welcome email).',
-    seeBalance: 'See my balance', accountBalance: 'Your points balance', pointsValue: 'Value in products', spinsWord: 'Wheel spins',
-    accountApplyNote: 'Apply your points as a discount on your next order, right here in the store.',
-    accountApplyProgress: 'Once you reach $50 in points you can apply them as a discount on your next order, right here in the store.',
+    seeBalance: 'See my balance', accountBalance: 'Your Soles balance', pointsValue: 'Toward your next free product', pointsReached: "You've reached it!", spinsWord: 'Wheel spins',
+    accountApplyNote: 'You can now turn your Soles into free products on your next order — enough, for example, for a full Serum.',
+    accountApplyProgress: 'Once you reach 50,000 Soles you can turn them into free products on your next order, right here in the store.',
     accountAutoShip: 'Your monthly auto-ship',
     accountManageNote: 'Your auto-ship and the full detail of your account live on your GB Suma page:',
     goSuma: 'Go to GB Suma',
@@ -157,7 +161,7 @@ const T = {
     referralExplain: 'Share your link or your code with your loved ones. When they buy in the store through you, you earn rewards in your GB Suma account.',
     referralLinkLabel: 'Your personal link', referralCodeLabel: 'Your personal code', copyCode: 'Copy', copiedCode: 'Copied!',
     pushTitle: 'Notifications on your phone',
-    pushExplain: 'Turn on notifications to know when your order is on its way and to follow your GB Suma points.',
+    pushExplain: 'Turn on notifications to know when your order is on its way and to follow your GB Suma Soles.',
     pushIosNote: 'On iPhone: first install the store on your home screen (Share → Add to Home Screen) and open it from there to turn on notifications.',
     pushBtn: 'Turn on notifications', pushDone: 'Notifications are on. Thank you!',
     installApp: 'Install the store app',
@@ -181,9 +185,12 @@ const state = {
   capturedFingerprint: null,
   deferredInstall: null,
 };
-// Coach's rule (2026-12-24): points may be APPLIED to a purchase only
-// once the balance reaches $50 in points (1,000 pts = $1). Below that,
-// the apply control stays hidden; the balance and the road to $50 show.
+// Coach's rule (2026-12-24): Soles may be APPLIED to a purchase only
+// once the balance reaches 50,000 Soles. Below that, the apply
+// control stays hidden; the balance and the road ahead show — always
+// in Soles and free products, never in dollars (Coach, 2026-12-28:
+// the best loyalty programs never print a cash value for their
+// currency — and GB Suma's currency is named SOLES, Coach 2026-12-28).
 // Mirrors the engine's REDEEM_MIN_POINTS — the server enforces it too.
 const REDEEM_MIN_POINTS = 50000;
 const t = () => T[state.lang];
@@ -257,11 +264,16 @@ async function lookupAndPrefill(email, code) {
 // ---------------- points state (Rule 2) ----------------
 function renderPointsState(bal) {
   state.lastBalance = bal;
-  $('points-status').textContent = t().balanceLine(fmtPts(bal.pointsBalance), money(Math.round((bal.pointsBalance * 100) / 1000)));
   const eligible = bal.pointsBalance >= REDEEM_MIN_POINTS;
+  // Soles are ALWAYS shown as Soles + what they become (free
+  // products, progress to the next one) — never as a dollar figure.
+  $('points-status').textContent = t().balanceLine(fmtPts(bal.pointsBalance)) + (eligible ? ' ' + t().pointsReadyNote : '');
   $('apply-points-row').classList.toggle('hidden', !eligible);
   $('points-progress').classList.toggle('hidden', eligible);
-  if (!eligible) $('f-apply-points').checked = false;
+  if (!eligible) {
+    $('points-progress').textContent = t().pointsToGo(fmtPts(REDEEM_MIN_POINTS - bal.pointsBalance));
+    $('f-apply-points').checked = false;
+  }
 }
 
 function shippingFor(items) {
@@ -303,6 +315,21 @@ function applyLang() {
 }
 
 // ---------------- products + carousels ----------------
+/* VIDA 4K framing (§F.4): the real product photos are mastered with the
+   bottle centred in a wide black canvas — measured content fill of the
+   frame (PIL, luminance bbox): oxygen 26% wide × 89% high, agedefy 44% ×
+   88%, epimatrix 31% × 83%, serum 27% × 68%, trilogía 91% × 65%. Each
+   photo slide gets a measured zoom (--pz) around its content centre
+   (--po) so the bottle fills the carousel frame; nothing is cropped
+   from the photo file and protocol slides always stay at 1. */
+const PHOTO_FRAME = {
+  'assets/trilogia_card.jpg': [1.05, '48% 58%'],
+  'assets/oxygen_black.jpg': [1.08, '50% 49%'],
+  'assets/agedefy_black.jpg': [1.08, '50% 49%'],
+  'assets/epimatrix_black.jpg': [1.12, '50% 49%'],
+  'assets/serum_black.jpg': [1.3, '50% 51%'],
+};
+function frameFor(src) { return PHOTO_FRAME[src] || [1, '50% 50%']; }
 function slidesFor(p) {
   const slides = [{ src: p.image, label: t().slidePhoto }];
   for (const slug of (p.slug === 'trilogia' ? PROTOCOL_ORDER : p.protocolSlugs)) {
@@ -312,8 +339,9 @@ function slidesFor(p) {
 }
 function carouselHtml(p, idx) {
   const slides = slidesFor(p);
+  const fr = frameFor(slides[0].src);
   return '<div class="carousel" data-carousel="' + p.sku + '">' +
-    '<img class="slide" data-slide src="' + slides[0].src + '" alt="' + p.name[state.lang] + '">' +
+    '<img class="slide" data-slide decoding="async" style="--pz:' + fr[0] + ';--po:' + fr[1] + '" src="' + slides[0].src + '" alt="' + p.name[state.lang] + '">' +
     '<span class="slide-label" data-slide-label>' + slides[0].label + '</span>' +
     (slides.length > 1
       ? '<button class="nav prev" type="button" data-car-prev aria-label="' + t().prevSlide + '">‹</button>' +
@@ -332,6 +360,9 @@ function wireCarousel(root, p) {
     carState[p.sku] = (i + slides.length) % slides.length;
     const img = el.querySelector('[data-slide]');
     img.src = slides[carState[p.sku]].src;
+    const fr = frameFor(slides[carState[p.sku]].src);
+    img.style.setProperty('--pz', fr[0]);
+    img.style.setProperty('--po', fr[1]);
     img.classList.remove('fade-in'); void img.offsetWidth; img.classList.add('fade-in');
     const labelEl = el.querySelector('[data-slide-label]');
     labelEl.textContent = slides[carState[p.sku]].label;
@@ -409,7 +440,7 @@ function renderCart() {
   $('cart-empty').classList.toggle('hidden', items.length > 0);
   $('cart-totals').classList.toggle('hidden', items.length === 0);
   $('cart-lines').innerHTML = items.map((p) =>
-    '<div class="line"><img src="' + p.image + '" alt="">' +
+    '<div class="line"><img src="' + p.image + '" alt="" loading="lazy" decoding="async">' +
     '<div class="grow"><p><strong>' + p.name[state.lang] + '</strong></p>' +
     '<p class="note">' + money(p.priceCents) + '</p>' +
     '<span class="qty-ctrl"><button type="button" data-dec="' + p.sku + '">−</button><span>' + p.qty + '</span><button type="button" data-inc="' + p.sku + '">+</button></span> ' +
@@ -494,6 +525,7 @@ function updatePayButton() {
   if (!state.config.paymentsEnabled) {
     btn.disabled = true;
     btn.querySelector('span').textContent = t().payNow;
+    $('pay-sep').classList.add('hidden');
     $('pay-amount').textContent = '';
     $('pay-launch-note').textContent = t().payLaunchNote;
     $('pay-launch-note').classList.remove('hidden');
@@ -510,7 +542,7 @@ function renderSummary() {
   $('checkout-empty').classList.toggle('hidden', items.length > 0);
   $('checkout-main').classList.toggle('hidden', items.length === 0);
   $('summary-lines').innerHTML = items.map((p) =>
-    '<div class="line"><img src="' + p.image + '" alt=""><div class="grow"><p><strong>' + p.name[state.lang] + '</strong> × ' + p.qty + '</p></div><p><strong>' + money(p.priceCents * p.qty) + '</strong></p></div>').join('');
+    '<div class="line"><img src="' + p.image + '" alt="" loading="lazy" decoding="async"><div class="grow"><p><strong>' + p.name[state.lang] + '</strong> × ' + p.qty + '</p></div><p><strong>' + money(p.priceCents * p.qty) + '</strong></p></div>').join('');
   const discount = state.intentTotals ? state.intentTotals.discountCents : 0;
   $('row-discount').classList.toggle('hidden', !(discount > 0));
   $('sum-discount').textContent = '-' + money(discount);
@@ -531,20 +563,20 @@ async function refreshEarnPreview() {
     renderAutoshipSave(offer);
   } catch { /* preview is decorative; the engine settles the real numbers */ }
 }
-// Rule 5 (Coach, 2026-12-24): the order summary must SHOW, in money,
-// what auto-ship adds — if they don't SEE it, they won't subscribe.
+// Rule 5 (Coach, 2026-12-24): the order summary must SHOW what
+// auto-ship adds — if they don't SEE it, they won't subscribe.
 // HONEST NUMBER: there is NO price discount for auto-ship in the
-// system; the real benefit is the extra points (150 pts/$ vs 80 pts/$
-// in the engine), valued at the program rate 1,000 pts = $1. The line
-// says exactly that — extra POINTS, in dollars — never a fake saving.
+// system; the real benefit is the extra Soles (engine rate:
+// 150 per $1 of product with auto-ship vs 80 without). Since 2026-12-28 (Coach, research-backed: Starbucks,
+// Sephora, Delta, Marriott never print a cash value for their
+// currency) the extra is shown in SOLES — never converted to dollars.
 function renderAutoshipSave(offer) {
   const extraPts = Math.max(0, (offer.autoship.points || 0) - (offer.normal.points || 0));
-  const val = money(Math.round((extraPts * 100) / 1000));
   const on = $('f-autoship').checked;
-  $('autoship-save-text').textContent = on ? t().autoshipSaveOn(val) : t().autoshipSaveLine(val);
+  $('autoship-save-text').textContent = on ? t().autoshipSaveOn(fmtPts(extraPts)) : t().autoshipSaveLine(fmtPts(extraPts));
   $('autoship-activate').classList.toggle('hidden', on);
   // Coach (2026-12-24): at the ordering moment the customer must SEE
-  // the TOTAL points this order earns WITH auto-ship (the youEarnAuto
+  // the TOTAL Soles this order earns WITH auto-ship (the youEarnAuto
   // figure), not just the extra. While auto-ship is off, the block
   // shows it; once on, the earn-line above already shows that total.
   $('autoship-total-line').textContent = t().youEarnAuto + ': ' + fmtPts(offer.autoship.points || 0) + ' ' + t().pointsWord;
@@ -642,6 +674,14 @@ async function confirmPay() {
             const bal = await checkBalance(order.email, code);
             if (bal.codeVerified) {
               $('done-balance').textContent = fmtPts(bal.pointsBalance);
+              // Progress framing at the moment of triumph: what the
+              // new balance already unlocks, or the road to it — in
+              // Soles and free products, never dollars.
+              const note = $('done-points-note');
+              note.textContent = bal.pointsBalance >= REDEEM_MIN_POINTS
+                ? t().donePointsReady
+                : t().pointsToGo(fmtPts(REDEEM_MIN_POINTS - bal.pointsBalance));
+              note.classList.remove('hidden');
               $('done-points').classList.remove('hidden');
             }
           } catch { /* the confirmation email carries the numbers regardless */ }
@@ -671,9 +711,12 @@ async function submitAccount(e) {
     state.member = { email, code };
     sessionStorage.setItem('gbn_member', JSON.stringify(state.member));
     $('acc-points').textContent = fmtPts(bal.pointsBalance);
-    $('acc-value').textContent = money(Math.round((bal.pointsBalance * 100) / 1000));
+    // Toward the next free product — in Soles, never a dollar value.
+    $('acc-value').textContent = bal.pointsBalance >= REDEEM_MIN_POINTS
+      ? t().pointsReached
+      : fmtPts(REDEEM_MIN_POINTS - bal.pointsBalance) + ' ' + t().pointsWord;
     $('acc-spins').textContent = fmtPts(bal.spins);
-    // Rule 2 in Mi cuenta too: applying points unlocks at $50 in points.
+    // Rule 2 in Mi cuenta too: applying Soles unlocks at 50,000 Soles.
     $('acc-apply-note').textContent = bal.pointsBalance >= REDEEM_MIN_POINTS ? t().accountApplyNote : t().accountApplyProgress;
     if (bal.referralLink) {
       $('acc-ref-link').textContent = bal.referralLink;
@@ -819,6 +862,31 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/sw.js').catch(() => {});
+  }
+
+  // ---- elevation pass 2026-12-28: quiet motion, nothing structural ----
+  // Sections rise softly into view as the customer scrolls; the header
+  // earns a shadow once the page moves. The gb-js flag is set first, so
+  // if anything below fails, every section simply stays visible.
+  document.documentElement.classList.add('gb-js');
+  const revealTargets = document.querySelectorAll('#view-shop section, #view-shop .card, footer.site');
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver((entries) => {
+      for (const en of entries) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      }
+    }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
+    revealTargets.forEach((el) => { el.classList.add('reveal'); io.observe(el); });
+    // Printing or saving the page always shows everything.
+    window.addEventListener('beforeprint', () => {
+      revealTargets.forEach((el) => el.classList.add('in'));
+    });
+  }
+  const siteHeader = document.querySelector('header.site');
+  if (siteHeader) {
+    const onScroll = () => siteHeader.classList.toggle('scrolled', window.scrollY > 12);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
   }
 
   try {
