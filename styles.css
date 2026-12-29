@@ -320,6 +320,13 @@ form input[type="checkbox"] { width: 21px; height: 21px; accent-color: var(--acc
 .done-hero h1 { font-size: 40px; margin: 0 0 8px; }
 .folio { color: var(--accent-soft); font-size: 19px; letter-spacing: 0.06em; }
 .balance-big { font-family: var(--font-display); font-size: 44px; color: var(--accent-soft); margin: 4px 0; }
+/* CIRCLE gift block on the success screen (§F.8): the real CIRCLE
+   lockup on its own black, framed as a medallion card; the slogan in
+   bright gold so the gift reads as a gift, not as fine print. */
+.gift-panel { margin-top: 22px; }
+.gift-logo { width: 128px; height: 128px; border-radius: 16px; border: 1px solid var(--border); margin: 0 auto 12px; }
+.gift-slogan { color: var(--accent-soft); font-weight: 600; }
+.gift-cta { margin-top: 16px; }
 .hidden { display: none !important; }
 
 footer.site { border-top: 1px solid var(--border); margin-top: 40px; padding: 26px 0 40px; text-align: center; color: var(--dim); }
