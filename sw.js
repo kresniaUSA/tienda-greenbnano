@@ -5,7 +5,7 @@
  * - Web Push: shows the notification the server sent and opens the
  *   store when tapped. On iPhone this only exists when the store is
  *   installed on the home screen (iOS 16.4+) — Apple's rule. */
-const CACHE = 'gbn-tienda-v10';
+const CACHE = 'gbn-tienda-v11';
 const SHELL = [
   '/',
   '/index.html',

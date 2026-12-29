@@ -245,6 +245,7 @@ section.block p.subtitle { color: var(--dim); text-align: center; margin: 0 auto
 .panel p { color: var(--dim); margin: 0; }
 .panel ul { color: var(--dim); margin: 8px 0 0; padding-left: 18px; }
 .wide-img { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--border); margin-top: 18px; }
+.science-caption { font-family: var(--font-display); font-size: 19px; line-height: 1.55; color: var(--text); max-width: 74ch; margin: 16px auto 0; text-align: center; }
 /* height:auto above is load-bearing (defect fix 2026-12-28): without it,
    the width/height attributes were used as fixed pixel dimensions while
    CSS width:100% shrank the box — the four-bottle lineup rendered at
