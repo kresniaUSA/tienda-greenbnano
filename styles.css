@@ -1,7 +1,23 @@
-/* GreenBnano store — black & gold, two typefaces (owner's rule):
-   Playfair Display for headlines, system sans for body. Same tokens
-   as the approved prototype and the GB Suma page. */
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+/* GreenBnano store — black & gold. TYPOGRAPHY (Coach's hard rule,
+   §F.11 2026-12-28): MAXIMUM TWO typefaces in the entire store, both
+   self-hosted as variable fonts with their full weight ranges —
+   Playfair Display (display/headlines) and Inter (text/UI). No webfont
+   is ever loaded from a third-party CDN again. */
+@font-face {
+  font-family: 'Inter';
+  src: url('assets/fonts/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('assets/fonts/inter-latin-wght-italic.woff2') format('woff2');
+  font-weight: 100 900; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('assets/fonts/playfair-latin-wght-normal.woff2') format('woff2');
+  font-weight: 400 900; font-style: normal; font-display: swap;
+}
 
 :root {
   color-scheme: dark;
@@ -29,11 +45,19 @@
   --on-pink: #ffffff;
   --radius: 12px;
   --font-display: "Playfair Display", "Georgia", serif;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  /* §F.9: real sticky-header height — app.js measures header.site and
+     overwrites this custom property at runtime; these fallbacks match
+     the header's two layouts (one row desktop, two rows phone). */
+  --header-h: 105px;
 }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+/* §F.9 (Coach defect 2026-12-28): an in-page jump must land BELOW the
+   sticky header, never underneath it. Every anchored section carries
+   a scroll margin of the real header height + 16px of air. */
+section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 body {
   margin: 0;
   background: var(--bg);
@@ -86,10 +110,19 @@ nav.main a:hover { color: var(--text); }
   border-radius: 999px; background: var(--pink); color: var(--on-pink);
   font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; padding: 0 5px;
 }
-@media (max-width: 760px) { nav.main { display: none; } }
+/* §F.10 fix: on phones the nav used to vanish entirely — Mi Cuenta
+   included, a dead end for the very customers the account bubble
+   sends there. The nav is now a slim scrollable row under the header
+   actions; --header-h is measured live, so landings stay exact. */
+@media (max-width: 760px) {
+  nav.main { order: 4; flex: 1 1 100%; margin-left: 0; gap: 18px; overflow-x: auto; padding: 2px 0 0; scrollbar-width: none; }
+  nav.main::-webkit-scrollbar { display: none; }
+  nav.main a { white-space: nowrap; font-size: 13.5px; }
+}
 /* phone header: two clean rows — brand alone on row 1 (never overlapped),
    language + cart on row 2 */
 @media (max-width: 620px) {
+  :root { --header-h: 177px; } /* §F.9 fallback: phone header incl. the §F.10 nav row (measured 177px; app.js refines live) */
   .header-in { flex-wrap: wrap; gap: 8px 12px; padding: 10px 16px; }
   .brand { flex: 1 1 auto; min-width: 0; }
   .brand img { width: 64px; height: 64px; }
@@ -228,7 +261,7 @@ section.block p.subtitle { color: var(--dim); text-align: center; margin: 0 auto
 .sheet .desc { color: var(--dim); }
 .sheet ul { color: var(--dim); padding-left: 18px; }
 .sheet .consult { color: var(--dim); font-size: 14px; font-style: italic; }
-.close-x { position: sticky; top: 0; float: right; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); width: 36px; height: 36px; border-radius: 50%; font-size: 17px; }
+.close-x { position: sticky; top: 0; float: right; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); width: 44px; height: 44px; border-radius: 50%; font-size: 17px; }
 .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 94vw); background: var(--surface); border-left: 1px solid var(--border); z-index: 61; padding: 20px; overflow-y: auto; }
 .drawer h3 { margin: 0 0 14px; font-size: 24px; }
 .line { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
@@ -539,4 +572,131 @@ nav.main a:hover::after { right: 0; }
   .bubble { animation: none; }
   .wa-float { transition: none; }
   .wa-float:hover { transform: none; }
+}
+
+/* =====================================================================
+   §F.10 + §F.11 (Coach 2026-12-28) — back navigation everywhere, and
+   the world-class motion pass. Permanent rules, not patches:
+   (1) every view/sheet/drawer carries a visible "← Volver" of ≥44px;
+   (2) views cross-fade and rise instead of jumping; sheets keep a
+   sticky buy bar; every tap answers back; loading is a skeleton,
+   never a blank. Benchmark: Apple Store / Nike / Sephora / Starbucks.
+   ===================================================================== */
+
+/* --- back controls --- */
+.back-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px; padding: 10px 18px;
+  background: var(--surface-2); color: var(--text);
+  border: 1px solid var(--border); border-radius: 999px;
+  font-size: 15px; font-weight: 600; letter-spacing: 0.02em;
+  cursor: pointer; transition: transform 0.15s ease, border-color 0.18s ease;
+}
+.back-btn:hover { border-color: var(--accent); }
+.back-btn:active { transform: scale(0.96); }
+.view-back { margin: 0 0 14px; }
+/* sticky head bar inside sheets and the cart drawer: Volver left, ✕
+   right, always reachable while the content scrolls under it */
+.sheet-head {
+  position: sticky; top: -22px; z-index: 3;
+  display: flex; align-items: center; justify-content: space-between;
+  margin: -22px -22px 12px; padding: 12px 22px;
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  border-radius: 16px 16px 0 0;
+}
+.drawer-head {
+  position: sticky; top: -20px; z-index: 3;
+  display: flex; align-items: center; justify-content: space-between;
+  margin: -20px -20px 12px; padding: 12px 20px;
+  background: var(--surface); border-bottom: 1px solid var(--border);
+}
+.sheet-head .close-x, .drawer-head .close-x { position: static; float: none; flex-shrink: 0; }
+.sheet-head h3, .drawer-head h3 { margin: 0; }
+
+/* --- product sheet sticky buy bar (Nike/Sephora pattern): the price
+   and the buy action never scroll away --- */
+.sheet-buybar {
+  position: sticky; bottom: -22px; z-index: 3;
+  display: flex; align-items: center; gap: 14px;
+  margin: 18px -22px -22px; padding: 14px 22px calc(14px + env(safe-area-inset-bottom));
+  background: var(--surface); border-top: 1px solid var(--border);
+}
+.sheet-buybar .buybar-info { flex: 1; min-width: 0; }
+.sheet-buybar .buybar-info strong { display: block; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sheet-buybar .buybar-info span { color: var(--accent-soft); font-weight: 700; font-size: 16px; }
+.sheet-buybar .btn { flex-shrink: 0; }
+
+/* --- view transitions: fade + gentle rise, never a hard cut --- */
+@keyframes gb-view-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+main:not(.hidden) { animation: gb-view-in 0.38s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+
+/* --- tap feedback: every press answers (top-app standard) --- */
+body { -webkit-tap-highlight-color: transparent; }
+.btn:active { transform: scale(0.97); }
+.close-x:active { transform: scale(0.9); }
+.chip:active { transform: scale(0.95); }
+.card [data-add]:active, .card [data-details]:active { transform: scale(0.97); }
+
+/* --- images fade in as they land; nothing pops --- */
+.card .carousel img.slide, .hero img.hero-img, .wide-img { opacity: 0; transition: opacity 0.45s ease; }
+.card .carousel img.slide.ld, .hero img.hero-img.ld, .wide-img.ld { opacity: 1; }
+
+/* --- skeleton cards while the collection paints (Sephora/Starbucks) --- */
+@keyframes gb-shimmer { from { background-position: -400px 0; } to { background-position: 400px 0; } }
+.skel-card { border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; display: grid; gap: 12px; }
+.skel {
+  border-radius: 8px;
+  background: linear-gradient(100deg, var(--surface) 40%, var(--surface-2) 50%, var(--surface) 60%);
+  background-size: 800px 100%; animation: gb-shimmer 1.3s linear infinite;
+}
+.skel-img { aspect-ratio: 4 / 3; }
+.skel-line { height: 16px; }
+.skel-line.short { width: 55%; }
+
+/* --- cart badge pulse when something is added --- */
+@keyframes gb-pulse { 0% { transform: scale(1); } 35% { transform: scale(1.45); } 100% { transform: scale(1); } }
+.cart-count.pulse { animation: gb-pulse 0.45s cubic-bezier(0.22, 0.61, 0.36, 1); }
+
+/* --- search answers arrive softly, row by row --- */
+#search-results > * { animation: gb-sheet-in 0.28s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+
+/* --- §F.12 company story band: story strip + numbers strip, in the
+   same black-gold band family as GB Suma / nano --- */
+.story-band { border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius); padding: 38px 40px; margin: 34px 0; box-shadow: 0 20px 46px rgba(0, 0, 0, 0.5); }
+.story-band .band-kicker { margin: 0 0 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: var(--accent-soft); }
+.story-band h2 { margin: 0 0 12px; font-size: 34px; }
+.story-band .story-positioning { font-family: var(--font-display); font-size: 24px; color: var(--accent-soft); margin: 0 0 14px; max-width: none; }
+.sheet .sheet-positioning { font-family: var(--font-display); font-size: 18px; color: var(--accent-soft); margin: 16px 0 4px; }
+.story-band p { color: var(--dim); font-size: 17px; line-height: 1.7; margin: 0 0 12px; max-width: 760px; }
+.story-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); }
+.story-stats .stat strong { display: block; font-family: var(--font-display); font-weight: 700; font-size: clamp(30px, 4.6vw, 46px); color: var(--accent-soft); line-height: 1.05; }
+.story-stats .stat span { display: block; margin-top: 6px; color: var(--dim); font-size: 14px; line-height: 1.45; }
+@media (max-width: 640px) {
+  .story-band { padding: 26px 22px; }
+  .story-band h2 { font-size: 27px; }
+  .story-stats { grid-template-columns: 1fr; gap: 16px; }
+}
+
+/* --- add-to-cart toast: quiet confirmation, tappable to the cart --- */
+.toast {
+  position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 16px); z-index: 80;
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--surface-2); color: var(--text);
+  border: 1px solid var(--accent); border-radius: 999px;
+  padding: 12px 20px; font-size: 15px; font-weight: 600;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+  opacity: 0; pointer-events: none; cursor: pointer;
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 0.61, 0.36, 1);
+  max-width: calc(100vw - 32px); min-height: 44px;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  main:not(.hidden) { animation: none; }
+  .skel { animation: none; }
+  .cart-count.pulse { animation: none; }
+  #search-results > * { animation: none; }
+  .toast { transition: none; }
+  .card .carousel img.slide, .hero img.hero-img, .wide-img { transition: none; opacity: 1; }
 }

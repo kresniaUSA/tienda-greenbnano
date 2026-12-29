@@ -13,7 +13,7 @@ const T = {
   es: {
     tagline: 'TODO COMIENZA EN TUS CÉLULAS.', navHome: 'Inicio', navAbout: 'Nosotros', navTech: 'Tecnología', navCollection: 'La Colección', navAccount: 'Mi cuenta',
     heroTitle: 'Vive tu ritual de longevidad',
-    heroSub: 'Nanotecnología epigenética que puede apoyar tu energía, tu piel y tu vitalidad. Sin atajos: un ritual diario, nivel premium.',
+    heroSub: 'Para quienes pueden tenerlo todo — y eligen esto. Nanotecnología epigenética que puede apoyar tu energía, tu piel y tu vitalidad: un ritual diario, sin atajos.',
     heroCta: 'Ver la Trilogía', heroSuma: 'Gana productos gratis',
     gbsumaKicker: 'GB SUMA', gbsumaHomeTitle: 'Tus compras te regalan productos',
     gbsumaExplain: 'Mientras cuidas tu salud, compartes, acumulas recompensas que se traducen en productos gratis — para que sigas cuidando siempre tu salud y la de tus seres queridos.',
@@ -23,6 +23,7 @@ const T = {
     cart: 'Carrito', cartEmpty: 'Tu carrito está vacío.', qty: 'Cantidad', remove: 'Quitar',
     subtotal: 'Subtotal', shipping: 'Envío', shippingNote: 'Envío según tu pedido: 1 producto $9 · 2 productos $11 · 3 o más $15.', total: 'Total',
     checkout: 'Ir a pagar', keepShopping: 'Seguir viendo',
+    backLabel: '← Volver', addedToast: 'Agregado a tu carrito',
     checkoutTitle: 'Finaliza tu compra', emptyCheckout: 'Tu carrito está vacío. Vuelve a la tienda y elige tu ritual.',
     yourData: 'Tus datos', name: 'Nombre completo', email: 'Correo electrónico',
     addressLine: 'Dirección', city: 'Ciudad', state: 'Estado', zip: 'Código postal', phone: 'Teléfono (opcional)',
@@ -57,10 +58,19 @@ const T = {
     newBalance: 'Tu nuevo saldo GB Suma', donePointsReady: 'Ya puedes convertir tus Soles en productos gratis en tu próxima compra.', autoShipOn: 'Auto-envío mensual activado: tu próximo ritual llega en un mes y sumaste Soles extra.',
     giftTitle: 'Tu regalo: CIRCLE', giftSlogan: 'Tu centro de salud interactivo. Gratis.',
     giftLine: 'Cientos de temas de salud natural, gratis para ti, para siempre.', giftBtn: 'Abrir mi regalo',
-    backToShop: 'Volver a la tienda', rights: 'Todos los derechos reservados.',
-    whoTitle: 'Quiénes somos', whoBody: 'Somos GreenBnano, una compañía de tecnología de longevidad. Unimos ciencia de vanguardia con lo mejor de la naturaleza para crear fórmulas que pueden apoyar tu bienestar desde la raíz: tus células.',
-    whatTitle: 'Qué hacemos', whatBody: 'Creamos gotas, cápsulas y cuidado para la piel con nanotecnología epigenética, pensados para acompañar tu energía, tu enfoque y tu vitalidad todos los días. Estándar de lujo, sin excepción: ingredientes seleccionados y una presentación a la altura de lo que llevas dentro.',
-    whyTitle: 'Por qué lo hacemos', whyBody: 'Porque vivir más no basta: hay que vivir mejor. Te acompañamos con honestidad y con ciencia — sin promesas milagro, con un ritual diario que sí puedes sostener, para ti y para los tuyos.',
+    backToShop: '← Volver a la tienda', rights: 'Todos los derechos reservados.',
+    whoTitle: 'Quiénes somos', whoBody: 'Somos GreenBnano, una compañía de tecnología de longevidad. En 2027 cumplimos diez años, y más de un millón de productos vendidos nos respaldan: la marca de quienes pueden tenerlo todo — y eligen esto. Unimos ciencia de vanguardia con lo mejor de la naturaleza para crear fórmulas que pueden apoyar tu bienestar desde la raíz: tus células.',
+    whatTitle: 'Qué hacemos', whatBody: 'Creamos gotas, cápsulas y cuidado para la piel con nanotecnología epigenética, pensados para acompañar tu energía, tu enfoque y tu vitalidad todos los días. Y construimos el ecosistema completo alrededor de tu ritual: CIRCLE, tu centro de salud interactivo, va de regalo con tu compra, y GB Suma convierte tus compras en productos gratis. El estándar más alto de los suplementos naturales, sin excepción: ingredientes de la más alta calidad y una presentación a la altura de lo que llevas dentro.',
+    whyTitle: 'Por qué lo hacemos', whyBody: 'Porque vivir más no basta: hay que vivir mejor. Te acompañamos con honestidad y con ciencia — sin promesas milagro, con un ritual diario que sí puedes sostener — para que sigas cuidando siempre tu salud y la de tus seres queridos. El lujo de verdad no grita: se sostiene, todos los días.',
+    sheetLine: 'Fórmulas exclusivas de GreenBnano — parte del ritual de quienes pueden tenerlo todo.',
+    storyKicker: 'NUESTRA HISTORIA', storyTitle: 'Una década cuidando tus células',
+    storyPositioning: 'La marca de las élites.',
+    storyP1: 'GreenBnano nació con una convicción: todo comienza en tus células. Somos una compañía de tecnología de longevidad que une ciencia de vanguardia con lo mejor de la naturaleza — y en 2027 celebramos nuestro décimo aniversario haciéndolo. Nacimos para un solo tipo de cliente: el que no se conforma.',
+    storyP2: 'Nuestra fórmula original, el Nano Oxígeno Celular, abrió el camino. Hoy la colección completa — gotas, cápsulas y cuidado para la piel con nanotecnología epigenética — suma más de un millón de productos vendidos, y cada compra se convierte en recompensas que GB Suma transforma en productos gratis.',
+    storyP3: 'Son fórmulas exclusivas de GreenBnano, hechas con ingredientes de la más alta calidad. Durante años han sido parte de los secretos de las élites que las consumen: atletas de alto rendimiento, fuerzas especiales de élite y personas de gran fortuna que han tenido acceso a ellas.',
+    stat1Num: '10', stat1Label: 'años — décimo aniversario en 2027',
+    stat2Num: '+1,000,000', stat2Label: 'de productos vendidos',
+    stat3Num: '5', stat3Label: 'productos, un solo ritual',
     nanoKicker: 'Nanotecnología epigenética',
     nanoTitle: 'La diferencia se mide en nanómetros',
     nanoIntro: 'No es solo la fórmula, ni solo la calidad de los ingredientes: es la tecnología. Cada producto GreenBnano trabaja con partículas a escala nanométrica — miles de veces más pequeñas que el grosor de un cabello — diseñadas para que tu cuerpo pueda aprovechar al máximo cada dosis.',
@@ -70,7 +80,7 @@ const T = {
     nanoP4T: 'Tecnología de verdad', nanoP4B: 'Reducir partículas a escala nanométrica y mantenerlas estables exige equipo especializado, control de precisión y ciencia. Es ingeniería, no una palabra en la etiqueta.',
     nanoWarn: 'No aceptes imitaciones: si un producto «nano» es baratísimo, no es nanotecnología de verdad. La tecnología nano real cuesta — equipo, ciencia y control de calidad — y eso se nota en el proceso y en el precio.',
     techTitle: 'La ciencia detrás', techHeadline: 'Nanotecnología epigenética',
-    techBody: 'La epigenética estudia cómo tu estilo de vida puede influir en la forma en que tus genes se expresan, sin cambiar tu ADN. La nanotecnología trabaja a una escala miles de veces más pequeña que el grosor de un cabello, para que los nutrientes puedan aprovecharse mejor. Juntas, pueden apoyar tu oxigenación celular, tu energía y la regeneración natural de tu cuerpo.',
+    techBody: 'La epigenética estudia cómo tu estilo de vida puede influir en la forma en que tus genes se expresan, sin cambiar tu ADN. La nanotecnología trabaja a una escala miles de veces más pequeña que el grosor de un cabello, para que los nutrientes puedan aprovecharse mejor. Juntas, pueden apoyar tu oxigenación celular, tu energía y la regeneración natural de tu cuerpo. Son fórmulas precisas, respaldadas por una amplia investigación.',
     techPoints: ['Partículas a escala nanométrica', 'Inspirada en la ciencia epigenética', 'Hecha para tu ritual de cada día'],
     aboutTitle: 'Sobre GreenBnano', aboutHeadline: 'Somos algo más que suplementos.',
     accountTitle: 'Mi cuenta GB Suma',
@@ -109,7 +119,7 @@ const T = {
   en: {
     tagline: 'WHERE LONGEVITY BEGINS.', navHome: 'Home', navAbout: 'About us', navTech: 'Technology', navCollection: 'The Collection', navAccount: 'My account',
     heroTitle: 'Live your longevity ritual',
-    heroSub: 'Epigenetic nanotechnology that may support your energy, your skin and your vitality. No shortcuts: a daily ritual, premium level.',
+    heroSub: 'For those who can have anything — and choose this. Epigenetic nanotechnology that may support your energy, your skin and your vitality: a daily ritual, no shortcuts.',
     heroCta: 'See the Trilogy', heroSuma: 'Earn free products',
     gbsumaKicker: 'GB SUMA', gbsumaHomeTitle: 'Your orders earn you free products',
     gbsumaExplain: 'While you care for your health, you share, you accumulate rewards that become free products — so you can always keep caring for your health and your loved ones\u2019.',
@@ -119,6 +129,7 @@ const T = {
     cart: 'Cart', cartEmpty: 'Your cart is empty.', qty: 'Quantity', remove: 'Remove',
     subtotal: 'Subtotal', shipping: 'Shipping', shippingNote: 'Shipping by order size: 1 product $9 · 2 products $11 · 3 or more $15.', total: 'Total',
     checkout: 'Go to checkout', keepShopping: 'Keep browsing',
+    backLabel: '← Back', addedToast: 'Added to your cart',
     checkoutTitle: 'Complete your order', emptyCheckout: 'Your cart is empty. Head back to the store and choose your ritual.',
     yourData: 'Your details', name: 'Full name', email: 'Email address',
     addressLine: 'Address', city: 'City', state: 'State', zip: 'ZIP code', phone: 'Phone (optional)',
@@ -153,10 +164,19 @@ const T = {
     newBalance: 'Your new GB Suma balance', donePointsReady: 'You can turn your Soles into free products on your next order.', autoShipOn: 'Monthly auto-ship is on: your next ritual arrives in a month and you earned extra Soles.',
     giftTitle: 'Your gift: CIRCLE', giftSlogan: 'Your interactive health center. Free.',
     giftLine: 'Hundreds of natural health topics, free for you, forever.', giftBtn: 'Open my gift',
-    backToShop: 'Back to the store', rights: 'All rights reserved.',
-    whoTitle: 'Who we are', whoBody: 'We are GreenBnano, a longevity technology company. We bring cutting-edge science together with the best of nature to create formulas that may support your wellbeing from the root: your cells.',
-    whatTitle: 'What we do', whatBody: 'We create drops, capsules and skin care with epigenetic nanotechnology, made to accompany your energy, your focus and your vitality every day. A luxury standard, no exceptions: selected ingredients and a presentation worthy of what you carry inside.',
-    whyTitle: 'Why we do it', whyBody: 'Because living longer is not enough: you have to live better. We walk with you with honesty and science — no miracle promises, just a daily ritual you can actually keep, for you and yours.',
+    backToShop: '← Back to the store', rights: 'All rights reserved.',
+    whoTitle: 'Who we are', whoBody: 'We are GreenBnano, a longevity technology company. In 2027 we reach ten years, backed by more than a million products sold: the brand of those who can have anything — and choose this. We bring cutting-edge science together with the best of nature to create formulas that may support your wellbeing from the root: your cells.',
+    whatTitle: 'What we do', whatBody: 'We create drops, capsules and skin care with epigenetic nanotechnology, made to accompany your energy, your focus and your vitality every day. And we built the whole ecosystem around your ritual: CIRCLE, your interactive health center, comes as a gift with your order, and GB Suma turns your purchases into free products. The highest standard in natural supplements, no exceptions: ingredients of the highest quality and a presentation worthy of what you carry inside.',
+    whyTitle: 'Why we do it', whyBody: 'Because living longer is not enough: you have to live better. We walk with you with honesty and science — no miracle promises, just a daily ritual you can actually keep — so you can keep caring for your health and the health of your loved ones. True luxury never shouts: it is kept, every day.',
+    sheetLine: 'Exclusive GreenBnano formulas — part of the ritual of those who can have anything.',
+    storyKicker: 'OUR STORY', storyTitle: 'A decade caring for your cells',
+    storyPositioning: 'The brand of the elite.',
+    storyP1: 'GreenBnano was born of one conviction: everything begins in your cells. We are a longevity technology company joining cutting-edge science with the best of nature — and in 2027 we celebrate our tenth anniversary doing it. We were made for one kind of client: the one who settles for nothing less.',
+    storyP2: 'Our original formula, Nano Oxígeno Celular, led the way. Today the full collection — drops, capsules and skin care with epigenetic nanotechnology — has passed one million products sold, and every order earns rewards that GB Suma turns into free products.',
+    storyP3: 'They are exclusive GreenBnano formulas, made with ingredients of the highest quality. For years they have been among the secrets of the elite who use them: high-performance athletes, elite special forces, and very wealthy people who have had access to them.',
+    stat1Num: '10', stat1Label: 'years — tenth anniversary in 2027',
+    stat2Num: '+1,000,000', stat2Label: 'products sold',
+    stat3Num: '5', stat3Label: 'products, one single ritual',
     nanoKicker: 'Epigenetic nanotechnology',
     nanoTitle: 'The difference is measured in nanometers',
     nanoIntro: 'It is not just the formula, and not just the quality of the ingredients: it is the technology. Every GreenBnano product works with particles at nanometric scale — thousands of times smaller than the thickness of a hair — designed so your body can make the very most of every dose.',
@@ -166,7 +186,7 @@ const T = {
     nanoP4T: 'Real technology', nanoP4B: 'Reducing particles to nanometric scale and keeping them stable takes specialized equipment, precision control and science. It is engineering, not a word on a label.',
     nanoWarn: 'Don\u2019t accept imitations: if a \u201cnano\u201d product is dirt cheap, it isn\u2019t real nanotechnology. Real nano technology costs — equipment, science and quality control — and it shows in the process and in the price.',
     techTitle: 'The science behind it', techHeadline: 'Epigenetic nanotechnology',
-    techBody: 'Epigenetics studies how your lifestyle may influence the way your genes are expressed, without changing your DNA. Nanotechnology works at a scale thousands of times smaller than the thickness of a hair, so nutrients can be put to better use. Together, they may support your cellular oxygenation, your energy and your body\u2019s natural regeneration.',
+    techBody: 'Epigenetics studies how your lifestyle may influence the way your genes are expressed, without changing your DNA. Nanotechnology works at a scale thousands of times smaller than the thickness of a hair, so nutrients can be put to better use. Together, they may support your cellular oxygenation, your energy and your body\u2019s natural regeneration. These are precise formulas, backed by extensive research.',
     techPoints: ['Nanometric-scale particles', 'Inspired by epigenetic science', 'Made for your everyday ritual'],
     aboutTitle: 'About GreenBnano', aboutHeadline: 'We are more than supplements.',
     accountTitle: 'My GB Suma account',
@@ -335,12 +355,11 @@ function refreshWaLinks() {
 // answer exists only if it is in the curated base or the product
 // data itself. This section is only the panel and its rendering.
 function openSearch() {
-  $('search-overlay').classList.remove('hidden');
-  document.body.style.overflow = 'hidden';
-  renderSearchChips();
+  showSearchEls();
+  Nav.open('search');
   setTimeout(() => { const i = $('search-input'); if (i) i.focus(); }, 60);
 }
-function closeSearch() { closeOverlay('search-overlay'); }
+function closeSearch() { navCloseOverlayUser('search'); }
 function renderSearchChips() {
   $('search-chips').innerHTML = t().searchChips.map((c) =>
     '<button class="chip" type="button" data-chip="' + c.replace(/"/g, '&quot;') + '">' + c + '</button>').join('');
@@ -377,7 +396,7 @@ function runSearch() {
     }).join('');
   }
   box.innerHTML = html;
-  box.querySelectorAll('[data-result]').forEach((b) => b.addEventListener('click', () => { closeSearch(); openProduct(b.dataset.result); }));
+  box.querySelectorAll('[data-result]').forEach((b) => b.addEventListener('click', () => { navCloseOverlayProg('search'); openProduct(b.dataset.result); }));
 }
 
 // ---------------- account bubble (Coach's order, 2026-12-28) ----------
@@ -590,11 +609,18 @@ function renderProducts() {
     '<button class="btn ghost" type="button" data-details="' + p.sku + '">' + t().details + '</button>' +
     '</div></div></article>').join('');
   PRODUCTS.forEach((p) => wireCarousel(grid, p));
-  grid.querySelectorAll('[data-add]').forEach((b) => b.addEventListener('click', () => { addToCart(b.dataset.add); b.textContent = t().added; setTimeout(() => { b.textContent = t().add; }, 1200); }));
+  wireImgFade(grid);
+  grid.querySelectorAll('[data-add]').forEach((b) => b.addEventListener('click', () => { addToCart(b.dataset.add); showToast(t().addedToast); b.textContent = t().added; setTimeout(() => { b.textContent = t().add; }, 1200); }));
   grid.querySelectorAll('[data-details]').forEach((b) => b.addEventListener('click', () => openProduct(b.dataset.details)));
 }
 
 function openProduct(sku) {
+  if (!BY_SKU[sku]) return;
+  renderProduct(sku);
+  showProductEls();
+  Nav.open('product', sku);
+}
+function renderProduct(sku) {
   const p = BY_SKU[sku];
   if (!p) return;
   $('product-detail').innerHTML =
@@ -604,19 +630,42 @@ function openProduct(sku) {
     '<p class="desc">' + p.desc[state.lang] + '</p>' +
     '<h4>' + t().benefits + '</h4><ul>' + p.benefits[state.lang].map((b) => '<li>' + b + '</li>').join('') + '</ul>' +
     '<p class="consult">' + t().consult + '</p>' +
-    '<button class="btn" type="button" id="detail-add">' + t().add + ' · ' + money(p.priceCents) + '</button>';
+    '<p class="sheet-positioning">' + t().sheetLine + '</p>' +
+    /* §F.11 sticky buy bar (Nike/Sephora pattern): name, price and the
+       buy action stay pinned while the sheet's content scrolls. */
+    '<div class="sheet-buybar"><div class="buybar-info"><strong>' + p.name[state.lang] + '</strong><span>' + money(p.priceCents) + '</span></div>' +
+    '<button class="btn" type="button" id="detail-add">' + t().add + ' · ' + money(p.priceCents) + '</button></div>';
   wireCarousel($('product-detail'), p);
-  $('detail-add').addEventListener('click', () => { addToCart(sku); closeOverlay('product-overlay'); openCart(); });
-  $('product-overlay').classList.remove('hidden');
-  document.body.style.overflow = 'hidden';
+  wireImgFade($('product-detail'));
+  $('detail-add').addEventListener('click', () => { addToCart(sku); navCloseOverlayProg('product'); openCart(); });
 }
-function closeOverlay(id) { $(id).classList.add('hidden'); document.body.style.overflow = ''; }
+function closeOverlay(id) { navCloseOverlayUser(id.replace('-overlay', '')); }
 
 // ---------------- cart ----------------
 function addToCart(sku) {
   const line = state.cart.find((l) => l.sku === sku);
   if (line) line.qty = Math.min(99, line.qty + 1); else state.cart.push({ sku, qty: 1 });
   saveCart(); renderCart();
+}
+/* §F.11: quiet add-to-cart confirmation (top-app standard) — a toast
+   that confirms and, tapped, opens the cart. */
+let toastTimer = null;
+function showToast(msg) {
+  const el = $('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+}
+/* §F.11: images fade in as they land — nothing pops into the page. */
+function wireImgFade(root) {
+  (root || document).querySelectorAll('img.hero-img, .card .carousel img.slide, img.wide-img').forEach((img) => {
+    if (img.classList.contains('ld')) return;
+    if (img.complete && img.naturalWidth > 0) { img.classList.add('ld'); return; }
+    img.addEventListener('load', () => img.classList.add('ld'), { once: true });
+    img.addEventListener('error', () => img.classList.add('ld'), { once: true });
+  });
 }
 function setQty(sku, qty) {
   state.cart = state.cart.filter((l) => !(l.sku === sku && qty <= 0));
@@ -628,8 +677,14 @@ function setQty(sku, qty) {
 function renderCart() {
   const { items, subtotal, shipping, total } = cartTotals();
   const count = items.reduce((s, p) => s + p.qty, 0);
-  $('cart-count').textContent = count;
-  $('cart-count').classList.toggle('hidden', count === 0);
+  const badge = $('cart-count');
+  /* §F.11: the badge pulses when the count grows — the tap answered. */
+  if (renderCart.lastCount != null && count > renderCart.lastCount && count > 0) {
+    badge.classList.remove('pulse'); void badge.offsetWidth; badge.classList.add('pulse');
+  }
+  renderCart.lastCount = count;
+  badge.textContent = count;
+  badge.classList.toggle('hidden', count === 0);
   $('cart-empty').classList.toggle('hidden', items.length > 0);
   $('cart-totals').classList.toggle('hidden', items.length === 0);
   $('cart-lines').innerHTML = items.map((p) =>
@@ -646,16 +701,136 @@ function renderCart() {
   $('cart-lines').querySelectorAll('[data-dec]').forEach((b) => b.addEventListener('click', () => setQty(b.dataset.dec, (state.cart.find((l) => l.sku === b.dataset.dec) || {}).qty - 1)));
   $('cart-lines').querySelectorAll('[data-del]').forEach((b) => b.addEventListener('click', () => setQty(b.dataset.del, 0)));
 }
-function openCart() { $('cart-overlay').classList.remove('hidden'); $('cart-drawer').classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
-function closeCart() { $('cart-overlay').classList.add('hidden'); $('cart-drawer').classList.add('hidden'); document.body.style.overflow = ''; }
+function openCart() { showCartEls(); Nav.open('cart'); }
+function closeCart() { navCloseOverlayUser('cart'); }
+
+// ---------------- navigation & history (Coach's permanent rule, §F.10) ----
+// No dead ends, ever. Every view and sheet is a browser-history entry,
+// so the phone's Back button walks the store's own screens — closing a
+// sheet, returning to the shop with its scroll where the customer left
+// it, cart and form untouched — instead of leaving the site. Closes
+// that express a BACK intent (✕, ← Volver, backdrop, Esc) travel
+// through history.back() so the stack and the screen never disagree;
+// closes inside a FORWARD flow (sheet → cart, cart → checkout) swap
+// their entry in place, so Back never reopens a step already passed.
+const Nav = {
+  seq: 0,
+  stack: [],
+  scrollMem: {},
+  current() { return this.stack[this.stack.length - 1] || { seq: 0, view: 'shop', overlay: null, sku: null }; },
+  make(view, overlay, sku) { return { seq: ++this.seq, view, overlay: overlay || null, sku: sku || null }; },
+  push(view, overlay, sku) {
+    const e = this.make(view, overlay, sku);
+    this.stack.push(e);
+    try { history.pushState({ gbn: e }, ''); } catch { /* history unavailable */ }
+  },
+  replace(view, overlay, sku) {
+    const e = this.make(view, overlay, sku);
+    if (this.stack.length) this.stack[this.stack.length - 1] = e; else this.stack.push(e);
+    try { history.replaceState({ gbn: e }, ''); } catch { /* history unavailable */ }
+  },
+  /* A sheet opened by the customer becomes the top history entry. */
+  open(overlay, sku) {
+    const cur = this.current();
+    if (cur.overlay === overlay && cur.sku === (sku || null)) return;
+    if (cur.overlay) this.replace(cur.view, overlay, sku);
+    else this.push(cur.view, overlay, sku);
+  },
+  init() {
+    const base = { seq: 0, view: 'shop', overlay: null, sku: null };
+    this.stack = [base];
+    try { history.replaceState({ gbn: base }, ''); } catch { /* history unavailable */ }
+    window.addEventListener('popstate', (ev) => {
+      const st = ev.state && ev.state.gbn;
+      if (!st) {
+        /* Fragment-only hop (hero/nav anchor): the browser restores
+           the scroll itself — just make sure the shop is on screen. */
+        if (currentViewName() !== 'shop') { this.stack = [base]; setView('shop', true); }
+        return;
+      }
+      let idx = this.stack.findIndex((x) => x.seq === st.seq);
+      if (idx === -1) { this.stack = [st]; idx = 0; }
+      this.stack.length = idx + 1;
+      applyNavEntry(st);
+    });
+  },
+};
+function currentViewName() {
+  for (const v of ['shop', 'checkout', 'done', 'account']) {
+    if (!$('view-' + v).classList.contains('hidden')) return v;
+  }
+  return 'shop';
+}
+function showCartEls() { $('cart-overlay').classList.remove('hidden'); $('cart-drawer').classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
+function showProductEls() { $('product-overlay').classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
+function showSearchEls() { $('search-overlay').classList.remove('hidden'); document.body.style.overflow = 'hidden'; renderSearchChips(); }
+function anyOverlayVisible() {
+  return !($('cart-drawer').classList.contains('hidden') && $('product-overlay').classList.contains('hidden') && $('search-overlay').classList.contains('hidden'));
+}
+function hideOverlayEl(name) {
+  if (name === 'cart') { $('cart-overlay').classList.add('hidden'); $('cart-drawer').classList.add('hidden'); }
+  else $(name + '-overlay').classList.add('hidden');
+  if (!anyOverlayVisible()) document.body.style.overflow = '';
+}
+function hideAllOverlays() {
+  $('cart-overlay').classList.add('hidden'); $('cart-drawer').classList.add('hidden');
+  $('product-overlay').classList.add('hidden'); $('search-overlay').classList.add('hidden');
+  document.body.style.overflow = '';
+}
+/* Back-intent close: the entry leaves through history.back(); the
+   popstate that follows re-applies the screen underneath. */
+function navCloseOverlayUser(name) {
+  hideOverlayEl(name);
+  if (Nav.current().overlay === name) { try { history.back(); } catch { /* history unavailable */ } }
+}
+/* Forward-flow close: the sheet's entry is swapped for the bare view,
+   so Back never resurrects a step the customer already passed. */
+function navCloseOverlayProg(name) {
+  hideOverlayEl(name);
+  const cur = Nav.current();
+  if (cur.overlay === name) Nav.replace(cur.view, null);
+}
+function applyNavEntry(entry) {
+  hideAllOverlays();
+  if (currentViewName() !== entry.view) setView(entry.view, true);
+  if (entry.overlay === 'cart') showCartEls();
+  else if (entry.overlay === 'search') showSearchEls();
+  else if (entry.overlay === 'product' && entry.sku) { renderProduct(entry.sku); showProductEls(); }
+}
+/* The ← Volver of the full views: one step back through the store's
+   own history; at the root, home with its scroll restored. */
+function goBack() {
+  if (Nav.stack.length > 1) { try { history.back(); return; } catch { /* fall through */ } }
+  setView('shop', true);
+}
+/* After a purchase the flow starts clean: the confirmation's way back
+   lands on a fresh shop entry, not in the middle of the old flow. */
+function navResetToShop() {
+  hideAllOverlays();
+  const base = { seq: 0, view: 'shop', overlay: null, sku: null };
+  Nav.stack = [base];
+  try { history.replaceState({ gbn: base }, ''); } catch { /* history unavailable */ }
+  setView('shop', false);
+}
 
 // ---------------- views ----------------
-function showView(name) {
+function setView(name, restore) {
+  const leaving = currentViewName();
+  if (leaving === name) { if (!restore) window.scrollTo({ top: 0 }); return; }
+  Nav.scrollMem[leaving] = window.scrollY;
   for (const v of ['shop', 'checkout', 'done', 'account']) {
     $('view-' + v).classList.toggle('hidden', v !== name);
   }
-  window.scrollTo({ top: 0 });
+  window.scrollTo(0, restore ? (Nav.scrollMem[name] || 0) : 0);
   if (name === 'checkout') { resetIntent(); renderSummary(); refreshEarnPreview(); maybeCaptureCart(); applyKnownProfile(); }
+}
+function showView(name, opts = {}) {
+  const cur = Nav.current();
+  hideAllOverlays();
+  if (cur.overlay) Nav.replace(cur.view, null);
+  setView(name, !!opts.restore);
+  if (opts.replace) Nav.replace(name, null);
+  else if (name !== cur.view) Nav.push(name, null);
 }
 
 // ---------------- motor helpers ----------------
@@ -856,7 +1031,7 @@ async function confirmPay() {
       $('done-folio').textContent = order.orderId || '';
       $('done-email').textContent = order.email || '';
       $('done-autoship').classList.toggle('hidden', !order.autoship);
-      showView('done');
+      showView('done', { replace: true });
       setupPushBox(order.email);
       // Best effort: show the new balance once the engine has credited
       // the order through the webhook (usually seconds).
@@ -1000,28 +1175,42 @@ async function setupPushBox(email) {
 
 // ---------------- wiring ----------------
 document.addEventListener('DOMContentLoaded', async () => {
+  Nav.init();
+  wireImgFade(document);
   $('lang-es').addEventListener('click', () => { state.lang = 'es'; localStorage.setItem('gbn_lang', 'es'); applyLang(); });
   $('lang-en').addEventListener('click', () => { state.lang = 'en'; localStorage.setItem('gbn_lang', 'en'); applyLang(); });
   $('cart-open').addEventListener('click', openCart);
   $('cart-close').addEventListener('click', closeCart);
   $('cart-overlay').addEventListener('click', closeCart);
   $('cart-keep').addEventListener('click', closeCart);
-  $('cart-checkout').addEventListener('click', () => { closeCart(); showView('checkout'); });
+  $('cart-checkout').addEventListener('click', () => { navCloseOverlayProg('cart'); showView('checkout'); });
+  $('cart-back').addEventListener('click', closeCart);
   $('product-close').addEventListener('click', () => closeOverlay('product-overlay'));
+  $('product-back').addEventListener('click', () => closeOverlay('product-overlay'));
   $('product-overlay').addEventListener('click', (e) => { if (e.target === $('product-overlay')) closeOverlay('product-overlay'); });
   $('search-open').addEventListener('click', openSearch);
   $('search-close').addEventListener('click', closeSearch);
+  $('search-back').addEventListener('click', closeSearch);
   $('search-overlay').addEventListener('click', (e) => { if (e.target === $('search-overlay')) closeSearch(); });
+  $('checkout-back').addEventListener('click', goBack);
+  $('account-back').addEventListener('click', goBack);
+  $('toast').addEventListener('click', () => { $('toast').classList.remove('show'); openCart(); });
   $('search-form').addEventListener('submit', (e) => { e.preventDefault(); runSearch(); });
   $('search-input').addEventListener('input', runSearch);
   $('bubble-close').addEventListener('click', dismissBubble);
   $('bubble-done-close').addEventListener('click', () => $('bubble').classList.add('hidden'));
   $('bubble-form').addEventListener('submit', submitBubble);
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeOverlay('product-overlay'); closeSearch(); closeCart(); } });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    /* Esc closes only the topmost sheet — a back intent, like ✕. */
+    if (!$('product-overlay').classList.contains('hidden')) closeOverlay('product-overlay');
+    else if (!$('search-overlay').classList.contains('hidden')) closeSearch();
+    else if (!$('cart-drawer').classList.contains('hidden')) closeCart();
+  });
   $('brand-home').addEventListener('click', (e) => { e.preventDefault(); showView('shop'); });
   document.querySelectorAll('[data-nav="shop"]').forEach((a) => a.addEventListener('click', () => showView('shop')));
   $('nav-account').addEventListener('click', (e) => { e.preventDefault(); showView('account'); });
-  $('done-back').addEventListener('click', () => showView('shop'));
+  $('done-back').addEventListener('click', navResetToShop);
   $('account-form').addEventListener('submit', submitAccount);
   $('acc-copy').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText($('acc-ref-link').textContent); $('acc-copied').classList.remove('hidden'); } catch { /* clipboard unavailable */ }
@@ -1103,6 +1292,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     const onScroll = () => siteHeader.classList.toggle('scrolled', window.scrollY > 12);
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
+    /* §F.9: --header-h always equals the REAL sticky header height, so
+       every anchor landing clears it at every breakpoint — measured,
+       never assumed. */
+    const setHeaderH = () => document.documentElement.style.setProperty('--header-h', siteHeader.offsetHeight + 'px');
+    setHeaderH();
+    window.addEventListener('resize', setHeaderH);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(setHeaderH);
   }
 
   try {
