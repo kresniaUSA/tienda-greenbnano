@@ -427,3 +427,109 @@ nav.main a:hover::after { right: 0; }
   .gb-js .reveal { opacity: 1; transform: none; }
   .gb-js .reveal.in { transition: none; }
 }
+
+/* ================================================================
+   FEATURES PASS — 2026-12-28 night (Coach's order after reviewing
+   the live preview on his phone): (1) WhatsApp contact — floating
+   button + footer entry; (2) search + product Q&A panel; (3) the
+   account bubble. Same vivid black-gold standard: near-white text,
+   gold accents, crisp flat panels, ≥44px touch targets.
+   ================================================================ */
+
+/* header search button */
+.icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--accent-soft);
+}
+.icon-btn svg { width: 20px; height: 20px; }
+.icon-btn:hover { border-color: var(--accent); color: var(--text); }
+
+/* WhatsApp: the brand green, used once and tastefully — a floating
+   round button in the bottom-right corner (never over the buy
+   buttons: the modal/drawer overlays sit above it) + a footer entry.
+   The number lives only inside the wa.me href — never printed. */
+.wa-float {
+  position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 45;
+  width: 56px; height: 56px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: #25d366; color: #ffffff; border: 1px solid var(--border);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(236, 205, 96, 0.25), 0 8px 22px rgba(37, 211, 102, 0.28);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.wa-float svg { width: 30px; height: 30px; }
+.wa-float:hover { transform: translateY(-2px); }
+.footer-wa a {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--accent-soft); text-decoration: none; font-size: 16px; font-weight: 600;
+  padding: 10px 18px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface);
+  min-height: 44px;
+}
+.footer-wa a svg { width: 20px; height: 20px; color: #25d366; }
+.footer-wa a:hover { border-color: var(--accent); color: var(--text); }
+.btn.wa-btn {
+  background: linear-gradient(180deg, #1db457 0%, #128c4b 100%); color: #ffffff;
+  border: 1px solid #0b5c31;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 10px 24px rgba(18, 140, 75, 0.3), 0 3px 10px rgba(0, 0, 0, 0.5);
+}
+.btn.wa-btn:hover { background: linear-gradient(180deg, #25c763 0%, #159a54 100%); }
+
+/* search + Q&A panel */
+.search-sheet { max-width: 640px; }
+.search-row { display: flex; gap: 10px; margin-top: 14px; }
+.search-row input { flex: 1; min-width: 0; }
+.search-row .btn { flex-shrink: 0; min-height: 50px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 4px; }
+.chip {
+  min-height: 44px; padding: 8px 16px; border-radius: 999px;
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+  font-size: 15px;
+}
+.chip:hover { border-color: var(--accent); color: var(--accent-soft); }
+.search-h { margin: 20px 0 6px; font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent-soft); font-family: var(--font-sans); }
+.result-line { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.result-line img { width: 56px; height: 56px; object-fit: contain; background: #0b0b0b; border-radius: 8px; flex-shrink: 0; }
+.result-line .grow { flex: 1; min-width: 0; }
+.result-line .grow p { margin: 0; overflow-wrap: break-word; }
+.result-price { color: var(--accent-soft); font-weight: 700; font-size: 17px; flex-shrink: 0; }
+.result-btn { min-height: 44px; padding: 8px 16px; font-size: 14px; flex-shrink: 0; }
+.qa-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; margin-top: 12px; }
+.qa-card h4 { margin: 0 0 6px; font-size: 19px; color: var(--accent-soft); }
+.qa-card p { margin: 0; color: var(--text); font-size: 16px; line-height: 1.6; }
+@media (max-width: 560px) {
+  .search-row { flex-direction: column; }
+  .search-row .btn { width: 100%; }
+  /* Result lines stack on phones: photo + name/dose get the full
+     width of row one; price + button drop to row two — product names
+     never crush into a sliver and break mid-word. */
+  .result-line { flex-wrap: wrap; }
+  .result-line .grow { flex: 1 1 calc(100% - 76px); }
+  .result-price { margin-left: 68px; }
+}
+
+/* account bubble: bottom-left card on desktop; on phones it sits
+   above the WhatsApp float so the two never collide */
+.bubble {
+  position: fixed; left: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 55;
+  width: min(372px, calc(100vw - 36px));
+  background: var(--surface); border: 1px solid var(--accent); border-radius: 16px;
+  padding: 22px; box-shadow: 0 26px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(246, 225, 154, 0.07);
+  animation: gb-sheet-in 0.32s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+.bubble h3 { margin: 0 40px 8px 0; font-size: 24px; }
+.bubble .bubble-body { color: var(--dim); margin: 0 0 16px; font-size: 15.5px; line-height: 1.6; }
+.bubble .bubble-x { position: absolute; top: 12px; right: 12px; float: none; }
+.bubble .bubble-btn { width: 100%; }
+.bubble form .field { margin-bottom: 12px; }
+@media (max-width: 620px) {
+  .bubble { left: 12px; right: 12px; width: auto; bottom: calc(86px + env(safe-area-inset-bottom)); }
+}
+
+/* Mi cuenta greets the verified member by name */
+.acc-greeting { font-family: var(--font-display); font-size: 25px; color: var(--accent-soft); margin: 0 0 10px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble { animation: none; }
+  .wa-float { transition: none; }
+  .wa-float:hover { transform: none; }
+}

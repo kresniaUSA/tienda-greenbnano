@@ -87,6 +87,22 @@ const T = {
     pushIosNote: 'En iPhone: primero instala la tienda en tu pantalla de inicio (Compartir → Agregar a pantalla de inicio) y ábrela desde ahí para poder activar los avisos.',
     pushBtn: 'Activar notificaciones', pushDone: 'Notificaciones activadas. ¡Gracias!',
     installApp: 'Instalar la app de la tienda',
+    phoneOpt: 'Celular (opcional)',
+    searchTitle: 'Busca y pregunta', searchSub: 'Escribe un producto o tu pregunta: precios, dosis, envíos, GB Suma y más.',
+    searchPh: 'Ej.: ¿cuánto cuesta el envío?', searchGo: 'Buscar',
+    searchChips: ['Precios', 'Dosis', 'Envíos', '¿Qué es GB Suma?', '¿Cómo pido?'],
+    searchProductsH: 'Productos', searchAnswersH: 'Respuestas',
+    searchFallbackTitle: 'No encontré eso en la tienda.',
+    searchFallbackBody: 'Prueba con una de las preguntas frecuentes, o pregúntanos directo por WhatsApp: te respondemos sobre cualquier producto.',
+    waCta: 'Escríbenos por WhatsApp', askWa: 'Preguntar por WhatsApp', circleBtn: 'Visitar CIRCLE gratis',
+    bubbleTitle: 'Crea tu cuenta gratis',
+    bubbleBody: 'Déjanos tu correo y empieza a sumar Soles desde tu primera compra: tus recompensas se convierten en productos gratis.',
+    bubbleBtn: 'Crear mi cuenta', bubbleNote: 'Sin spam. Solo tu cuenta y tus recompensas.',
+    bubbleDoneTitle: (name) => '¡Hola, ' + name + '!',
+    bubbleDoneBody: 'Tu cuenta quedó creada. Tus Soles vivirán en Mi cuenta y te reconoceremos en tu próxima visita.',
+    bubbleDoneBtn: 'Seguir viendo',
+    bubbleError: 'Revisa tu nombre y un correo válido, por favor.',
+    accountGreeting: (name) => '¡Hola, ' + name + '! Qué bueno verte de nuevo.',
   },
   en: {
     tagline: 'WHERE LONGEVITY BEGINS.', navHome: 'Home', navAbout: 'About us', navTech: 'Technology', navCollection: 'The Collection', navAccount: 'My account',
@@ -165,6 +181,22 @@ const T = {
     pushIosNote: 'On iPhone: first install the store on your home screen (Share → Add to Home Screen) and open it from there to turn on notifications.',
     pushBtn: 'Turn on notifications', pushDone: 'Notifications are on. Thank you!',
     installApp: 'Install the store app',
+    phoneOpt: 'Cell phone (optional)',
+    searchTitle: 'Search and ask', searchSub: 'Type a product or your question: prices, dosage, shipping, GB Suma and more.',
+    searchPh: 'E.g.: how much is shipping?', searchGo: 'Search',
+    searchChips: ['Prices', 'Dosage', 'Shipping', 'What is GB Suma?', 'How do I order?'],
+    searchProductsH: 'Products', searchAnswersH: 'Answers',
+    searchFallbackTitle: 'I could not find that in the store.',
+    searchFallbackBody: 'Try one of the popular questions, or ask us directly on WhatsApp: we will answer anything about the products.',
+    waCta: 'Message us on WhatsApp', askWa: 'Ask on WhatsApp', circleBtn: 'Visit CIRCLE free',
+    bubbleTitle: 'Create your free account',
+    bubbleBody: 'Leave us your email and start earning Soles from your very first order: your rewards turn into free products.',
+    bubbleBtn: 'Create my account', bubbleNote: 'No spam. Just your account and your rewards.',
+    bubbleDoneTitle: (name) => 'Hi, ' + name + '!',
+    bubbleDoneBody: 'Your account is created. Your Soles will live in My account and we will recognize you on your next visit.',
+    bubbleDoneBtn: 'Keep browsing',
+    bubbleError: 'Please check your name and a valid email.',
+    accountGreeting: (name) => 'Hi, ' + name + '! Good to see you again.',
   },
 };
 
@@ -246,19 +278,173 @@ async function applyKnownProfile() {
     } catch { /* checkout still works; the pay step re-validates */ }
   }
 }
-async function lookupAndPrefill(email, code) {
+/* The store's Mi Cuenta identity contract — ONE door for "who is
+   this customer": POST /api/customer-lookup (the store function asks
+   the GB Suma motor for the balance; a verified personal code also
+   releases the stored profile). Mi Cuenta, the checkout recognition
+   and the account bubble all speak through this same helper. */
+async function customerLookup(email, code) {
   try {
     const res = await fetch('/api/customer-lookup', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, accessCode: code }),
+      body: JSON.stringify(code ? { email, accessCode: code } : { email }),
     });
     const data = await res.json().catch(() => ({}));
-    if (data.ok && data.profile) {
-      saveProfile({ ...data.profile, email });
-      if (fillCheckoutForm(data.profile) > 0) markRecognized(data.profile.name);
-    }
-    return data;
+    return data && data.ok ? data : null;
   } catch { return null; }
+}
+async function lookupAndPrefill(email, code) {
+  const data = await customerLookup(email, code);
+  if (data && data.profile) {
+    saveProfile({ ...data.profile, email });
+    if (fillCheckoutForm(data.profile) > 0) markRecognized(data.profile.name);
+  }
+  return data;
+}
+
+// ---------------- WhatsApp (Coach's order, 2026-12-28) ----------------
+// GreenBnano's published business WhatsApp — the same destination the
+// brand already publishes in its own surfaces (the CIRCLE app /
+// storefront wa.me bubble: 21 occurrences in GreenBnano's own working
+// sources; Kresnia's number is a different business and never appears
+// here). The number lives ONLY inside the wa.me link — it is never
+// printed as visible text anywhere in the store.
+const WHATSAPP_NUMBER = '15625561349';
+const WA_GREETING = {
+  es: 'Hola GreenBnano, tengo una pregunta sobre sus productos.',
+  en: 'Hi GreenBnano, I have a question about your products.',
+};
+function waLink() {
+  return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(WA_GREETING[state.lang]);
+}
+function refreshWaLinks() {
+  const href = waLink();
+  const float = $('wa-float');
+  if (float) float.href = href;
+  const footer = $('wa-footer');
+  if (footer) footer.href = href;
+}
+
+// ---------------- search + product Q&A (Coach's order, 2026-12-28) ----
+// The engine and the curated knowledge base live in search.js
+// (window.gbnSearch): instant, on-device, no external calls — an
+// answer exists only if it is in the curated base or the product
+// data itself. This section is only the panel and its rendering.
+function openSearch() {
+  $('search-overlay').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+  renderSearchChips();
+  setTimeout(() => { const i = $('search-input'); if (i) i.focus(); }, 60);
+}
+function closeSearch() { closeOverlay('search-overlay'); }
+function renderSearchChips() {
+  $('search-chips').innerHTML = t().searchChips.map((c) =>
+    '<button class="chip" type="button" data-chip="' + c.replace(/"/g, '&quot;') + '">' + c + '</button>').join('');
+  $('search-chips').querySelectorAll('[data-chip]').forEach((b) =>
+    b.addEventListener('click', () => { $('search-input').value = b.dataset.chip; runSearch(); }));
+}
+function runSearch() {
+  const q = $('search-input').value.trim();
+  const box = $('search-results');
+  if (!q || typeof window.gbnSearch !== 'function') { box.innerHTML = ''; return; }
+  const r = window.gbnSearch(q, state.lang);
+  if (r.fallback) {
+    box.innerHTML = '<div class="qa-card"><h4>' + t().searchFallbackTitle + '</h4><p>' + t().searchFallbackBody + '</p>' +
+      '<p style="margin-top:12px"><a class="btn wa-btn" href="' + waLink() + '" target="_blank" rel="noopener">' + t().askWa + '</a></p></div>';
+    return;
+  }
+  let html = '';
+  if (r.products.length) {
+    html += '<h4 class="search-h">' + t().searchProductsH + '</h4>' + r.products.map((p) => {
+      const prod = BY_SKU[p.sku];
+      return '<div class="result-line"><img src="' + prod.image + '" alt="" loading="lazy" decoding="async">' +
+        '<div class="grow"><p><strong>' + p.name + '</strong></p>' +
+        '<p class="note">' + t().dose + ': ' + p.dose + '</p></div>' +
+        '<p class="result-price">' + money(p.priceCents) + '</p>' +
+        '<button class="btn ghost result-btn" type="button" data-result="' + p.sku + '">' + t().details + '</button></div>';
+    }).join('');
+  }
+  if (r.answers.length) {
+    html += '<h4 class="search-h">' + t().searchAnswersH + '</h4>' + r.answers.map((a) => {
+      let action = '';
+      if (a.action === 'whatsapp') action = '<p style="margin-top:12px"><a class="btn wa-btn" href="' + waLink() + '" target="_blank" rel="noopener">' + t().askWa + '</a></p>';
+      if (a.action === 'circle') action = '<p style="margin-top:12px"><a class="btn ghost" href="https://circle.greenbnano.com" target="_blank" rel="noopener">' + t().circleBtn + '</a></p>';
+      return '<div class="qa-card"><h4>' + a.q + '</h4><p>' + a.a + '</p>' + action + '</div>';
+    }).join('');
+  }
+  box.innerHTML = html;
+  box.querySelectorAll('[data-result]').forEach((b) => b.addEventListener('click', () => { closeSearch(); openProduct(b.dataset.result); }));
+}
+
+// ---------------- account bubble (Coach's order, 2026-12-28) ----------
+// A bubble invites the visitor to create their GreenBnano account
+// (name + email, cell optional). It appears ONCE per visitor — after
+// ~12 seconds OR 50% scroll, whichever comes first — never while the
+// cart or the checkout is open, and a localStorage flag means it
+// never reappears after dismissal or registration. Registered /
+// recognized / logged-in visitors never see it. Registration writes
+// the visitor into the store's EXISTING recognition system (the same
+// Rule-1 profile Mi Cuenta and the checkout use) and checks the
+// identity through the same Mi Cuenta contract (customerLookup), so
+// the page greets them by name from then on.
+const BUBBLE_KEY = 'gbn_bubble'; // 'dismissed' | 'registered'
+let bubbleShown = false;
+function bubbleSuppressed() {
+  try { if (localStorage.getItem(BUBBLE_KEY)) return true; } catch { return true; }
+  if (state.member) return true;      // logged in to Mi Cuenta
+  if (loadProfile()) return true;     // already recognized on this device
+  return false;
+}
+function bubbleBlockedNow() {
+  return !$('cart-drawer').classList.contains('hidden')
+    || !$('cart-overlay').classList.contains('hidden')
+    || !$('product-overlay').classList.contains('hidden')
+    || !$('search-overlay').classList.contains('hidden')
+    || !$('view-checkout').classList.contains('hidden');
+}
+function maybeShowBubble() {
+  if (bubbleShown || bubbleSuppressed()) return;
+  if (bubbleBlockedNow()) { setTimeout(maybeShowBubble, 4000); return; }
+  bubbleShown = true;
+  $('bubble').classList.remove('hidden');
+}
+function armBubble() {
+  if (bubbleSuppressed()) return;
+  setTimeout(maybeShowBubble, 12000);
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (max > 0 && window.scrollY >= max * 0.5) { window.removeEventListener('scroll', onScroll); maybeShowBubble(); }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+}
+function dismissBubble() {
+  try { if (localStorage.getItem(BUBBLE_KEY) !== 'registered') localStorage.setItem(BUBBLE_KEY, 'dismissed'); } catch { /* private mode */ }
+  $('bubble').classList.add('hidden');
+}
+async function submitBubble(e) {
+  e.preventDefault();
+  const name = $('b-name').value.trim();
+  const email = $('b-email').value.trim().toLowerCase();
+  const phone = $('b-phone').value.trim();
+  const err = $('bubble-error');
+  if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    err.textContent = t().bubbleError;
+    err.classList.remove('hidden');
+    return;
+  }
+  err.classList.add('hidden');
+  // Into the store's existing recognition system (Rule 1): the same
+  // profile the checkout prefills from and greets by name.
+  saveProfile({ name, email, address: { phone: phone || null } });
+  try { localStorage.setItem(BUBBLE_KEY, 'registered'); } catch { /* private mode */ }
+  // Identity check through the Mi Cuenta contract (best effort: on
+  // the connected store this is the same door Mi Cuenta uses; the
+  // GB Suma member record itself is born with the first purchase,
+  // exactly as the GB Suma page states publicly).
+  if (state.config) { try { await customerLookup(email); } catch { /* recognition is local-first */ } }
+  $('bubble-done-title').textContent = t().bubbleDoneTitle(name.split(/\s+/)[0]);
+  $('bubble-form-wrap').classList.add('hidden');
+  $('bubble-done').classList.remove('hidden');
 }
 
 // ---------------- points state (Rule 2) ----------------
@@ -308,6 +494,9 @@ function applyLang() {
   $('lang-es').classList.toggle('active', state.lang === 'es');
   $('lang-en').classList.toggle('active', state.lang === 'en');
   $('tech-points').innerHTML = t().techPoints.map((p) => '<li>' + p + '</li>').join('');
+  refreshWaLinks();
+  renderSearchChips();
+  if (!$('search-overlay').classList.contains('hidden') && $('search-input').value.trim()) runSearch();
   renderProducts();
   renderCart();
   if (state.lastBalance) renderPointsState(state.lastBalance);
@@ -732,6 +921,21 @@ async function submitAccount(e) {
     } else {
       $('acc-referral').classList.add('hidden');
     }
+    // Recognition in Mi cuenta (gap fix, 2026-12-28): a verified
+    // member is greeted BY NAME — the name comes from the verified
+    // customer-lookup profile (released only with their code) or,
+    // on their own device, from the Rule-1 local profile.
+    let greetName = null;
+    const localP = loadProfile();
+    if (localP && localP.email === email && localP.name) greetName = localP.name;
+    const look = await customerLookup(email, code);
+    if (look && look.profile && look.profile.name) greetName = look.profile.name;
+    if (greetName) {
+      $('acc-greeting').textContent = t().accountGreeting(String(greetName).split(/\s+/)[0]);
+      $('acc-greeting').classList.remove('hidden');
+    } else {
+      $('acc-greeting').classList.add('hidden');
+    }
     $('account-panel').classList.remove('hidden');
     beacon(email);
   } catch (ex) {
@@ -801,7 +1005,15 @@ document.addEventListener('DOMContentLoaded', async () => {
   $('cart-checkout').addEventListener('click', () => { closeCart(); showView('checkout'); });
   $('product-close').addEventListener('click', () => closeOverlay('product-overlay'));
   $('product-overlay').addEventListener('click', (e) => { if (e.target === $('product-overlay')) closeOverlay('product-overlay'); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeOverlay('product-overlay'); closeCart(); } });
+  $('search-open').addEventListener('click', openSearch);
+  $('search-close').addEventListener('click', closeSearch);
+  $('search-overlay').addEventListener('click', (e) => { if (e.target === $('search-overlay')) closeSearch(); });
+  $('search-form').addEventListener('submit', (e) => { e.preventDefault(); runSearch(); });
+  $('search-input').addEventListener('input', runSearch);
+  $('bubble-close').addEventListener('click', dismissBubble);
+  $('bubble-done-close').addEventListener('click', () => $('bubble').classList.add('hidden'));
+  $('bubble-form').addEventListener('submit', submitBubble);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeOverlay('product-overlay'); closeSearch(); closeCart(); } });
   $('brand-home').addEventListener('click', (e) => { e.preventDefault(); showView('shop'); });
   document.querySelectorAll('[data-nav="shop"]').forEach((a) => a.addEventListener('click', () => showView('shop')));
   $('nav-account').addEventListener('click', (e) => { e.preventDefault(); showView('account'); });
@@ -897,4 +1109,5 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
   applyLang();
   updatePayButton();
+  armBubble();
 });
