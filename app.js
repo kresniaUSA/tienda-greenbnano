@@ -1303,6 +1303,51 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(setHeaderH);
   }
 
+  /* §F.9c (2026-12-29): a cold load that arrives WITH a fragment
+     (shared link, restored tab) lands wrong: the browser's own jump
+     is aimed before the JS-rendered content above the target reaches
+     its final height (measured: the section sat 1,232px lower a
+     moment later) and while the header is still settling to its real
+     height. So after load, keep correcting the landing from LAYOUT
+     math (offsetTop, immune to the reveal transform) until the
+     geometry is stable: the section's top rests exactly at the real
+     header height + 16px of air. Any visitor scroll gesture cancels
+     the correction instantly — it never fights the customer. */
+  if (location.hash && location.hash.length > 1) {
+    window.addEventListener('load', () => {
+      let target = null;
+      try { target = document.querySelector(location.hash); } catch { target = null; }
+      if (!target || !target.matches('section[id]')) return;
+      const headerEl = document.querySelector('header.site');
+      const absTop = (el) => { let y = 0; let n = el; while (n) { y += n.offsetTop; n = n.offsetParent; } return y; };
+      let cancelled = false;
+      const cancel = () => { cancelled = true; };
+      window.addEventListener('wheel', cancel, { passive: true, once: true });
+      window.addEventListener('touchstart', cancel, { passive: true, once: true });
+      window.addEventListener('keydown', cancel, { once: true });
+      let stable = 0;
+      let tries = 0;
+      const correct = () => {
+        if (cancelled) return;
+        const want = Math.max(0, absTop(target) - ((headerEl ? headerEl.offsetHeight : 0) + 16));
+        if (Math.abs(window.scrollY - want) > 2) {
+          const rootEl = document.documentElement;
+          const prevBehavior = rootEl.style.scrollBehavior;
+          rootEl.style.scrollBehavior = 'auto';
+          window.scrollTo(0, want);
+          rootEl.style.scrollBehavior = prevBehavior;
+          stable = 0;
+        } else {
+          stable++;
+        }
+        tries++;
+        if (stable >= 3 || tries > 20) return; // settled, or ~3s cap
+        setTimeout(correct, 150);
+      };
+      setTimeout(correct, 60);
+    });
+  }
+
   try {
     const res = await fetch('/api/config');
     state.config = await res.json();

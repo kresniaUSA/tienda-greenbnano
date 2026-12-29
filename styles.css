@@ -56,8 +56,15 @@
 html { scroll-behavior: smooth; }
 /* §F.9 (Coach defect 2026-12-28): an in-page jump must land BELOW the
    sticky header, never underneath it. Every anchored section carries
-   a scroll margin of the real header height + 16px of air. */
-section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
+   a scroll margin of the real header height + 16px of air.
+   §F.9c (2026-12-29): + 26px more. A cold jump is aimed by the browser
+   at the section's PRE-REVEAL box — .gb-js .reveal sits translateY(26px)
+   lower until it intersects — so when the reveal settles, the section's
+   real top ends up 26px higher than aimed: flush UNDER the header
+   instead of 16px below it (measured: −10px, mobile + desktop, ES + EN).
+   The +26px restores the designed landing for cold jumps; a section
+   that is already revealed simply lands with extra air. */
+section[id] { scroll-margin-top: calc(var(--header-h) + 16px + 26px); }
 body {
   margin: 0;
   background: var(--bg);
